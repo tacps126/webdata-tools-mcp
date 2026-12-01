@@ -1088,6 +1088,119 @@
       }
     },
     {
+      "name": "search_asia_pacific_jobs",
+      "title": "Search Asia-Pacific job boards",
+      "description": "Jobs in Australia, New Zealand, Singapore, Malaysia, the Philippines, Indonesia and Japan in one search (Seek, JobStreet, MyCareersFuture, Workforce Australia, Japan Dev), one format: title, company, location, salary when published, work mode, posted date and link. Optional AI job match scores each job against a candidate profile. Runs the Apify Actor tacps126/asia-pacific-jobs-scraper on your Apify account (about $0.0008 per job; AI job match $0.01 per job; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Job title or skill, e.g. \"nurse\", \"software engineer\"."
+          },
+          "countries": {
+            "description": "Countries to search, e.g. [\"sg\",\"my\"]. Empty = every board.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "au",
+                "nz",
+                "sg",
+                "my",
+                "ph",
+                "id",
+                "jp"
+              ]
+            }
+          },
+          "location": {
+            "description": "Optional city or region, e.g. \"Penang\". Best with one country.",
+            "type": "string"
+          },
+          "profile": {
+            "description": "Optional candidate profile or hiring brief; turns on AI job match (fitScore 0-100, reason, missing skills) for the first jobs.",
+            "type": "string"
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 500). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search Asia-Pacific job boards",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
       "name": "get_trustpilot_reviews",
       "title": "Get Trustpilot reviews and company rating",
       "description": "Trustpilot reviews for one or more companies (rating, title, text, reviewer, country, date, company reply) plus the company's TrustScore and review counts. Filter by stars, language, verified and date period. Runs the Apify Actor tacps126/trustpilot-reviews on your Apify account (about $0.00028 per review; company profile free; spend per call is capped at $0.5).",
@@ -7977,5 +8090,5 @@
       }
     }
   ],
-  "version": "0.22.0"
+  "version": "0.23.0"
 }

@@ -35,6 +35,7 @@ anywhere except Apify.
 | `search_indeed_jobs` | Indeed listings in 9 countries | $1.50 / 1,000 jobs (back to $3 on 6 Dec 2026) | [indeed-jobs](https://apify.com/tacps126/indeed-jobs) |
 | `search_naukri_jobs` | Naukri.com jobs (India): full description, salary in rupees, experience, rating | $1.50 / 1,000 jobs | [naukri-jobs-scraper](https://apify.com/tacps126/naukri-jobs-scraper) |
 | `search_europe_jobs` | Jobs from Europe's main job boards in one format, optional AI job match | $1 / 1,000 jobs | [europe-jobs-scraper](https://apify.com/tacps126/europe-jobs-scraper) |
+| `search_asia_pacific_jobs` | Jobs from Asia-Pacific job boards in one format, optional AI job match | $0.80 / 1,000 jobs | [asia-pacific-jobs-scraper](https://apify.com/tacps126/asia-pacific-jobs-scraper) |
 | `get_trustpilot_reviews` | Reviews, TrustScore and company profile | $0.28 / 1,000 reviews | [trustpilot-reviews](https://apify.com/tacps126/trustpilot-reviews) |
 | `get_app_reviews` | App Store and Google Play reviews | $0.15 / 1,000 reviews | [app-reviews](https://apify.com/tacps126/app-reviews) |
 | `search_gov_updates` | Official government updates: Federal Register rules and notices, GOV.UK, European Commission, SEC, RBI and SEBI circulars, any RSS feed; sector and keyword filters | $3 / 1,000 updates | [gov-radar](https://apify.com/tacps126/gov-radar) |

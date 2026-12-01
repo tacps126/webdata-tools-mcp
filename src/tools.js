@@ -282,6 +282,38 @@ export const TOOLS = [
     limit: (a) => a.max_items,
   },
   {
+    name: 'search_asia_pacific_jobs',
+    actor: 'tacps126/asia-pacific-jobs-scraper',
+    title: 'Search Asia-Pacific job boards',
+    price: 'about $0.0008 per job; AI job match $0.01 per job',
+    description:
+      'Jobs in Australia, New Zealand, Singapore, Malaysia, the Philippines, Indonesia and Japan in one search (Seek, JobStreet, MyCareersFuture, Workforce Australia, Japan Dev), one format: title, company, location, salary when published, work mode, posted date and link. Optional AI job match scores each job against a candidate profile.',
+    shape: {
+      query: z.string().min(1).describe('Job title or skill, e.g. "nurse", "software engineer".'),
+      countries: z
+        .array(z.enum(['au', 'nz', 'sg', 'my', 'ph', 'id', 'jp']))
+        .optional()
+        .describe('Countries to search, e.g. ["sg","my"]. Empty = every board.'),
+      location: z.string().optional().describe('Optional city or region, e.g. "Penang". Best with one country.'),
+      profile: z
+        .string()
+        .optional()
+        .describe('Optional candidate profile or hiring brief; turns on AI job match (fitScore 0-100, reason, missing skills) for the first jobs.'),
+      max_items: maxItems(30, 500),
+    },
+    map: (a) =>
+      clean({
+        query: a.query,
+        countries: a.countries,
+        location: a.location,
+        aiInsights: a.profile ? true : undefined,
+        aiProfile: a.profile,
+        maxInsights: a.profile ? Math.min(a.max_items ?? 30, 25) : undefined,
+        maxItems: a.max_items,
+      }),
+    limit: (a) => a.max_items,
+  },
+  {
     name: 'get_trustpilot_reviews',
     actor: 'tacps126/trustpilot-reviews',
     title: 'Get Trustpilot reviews and company rating',
