@@ -3,8 +3,8 @@
   "name": "webdata-tools-mcp",
   "display_name": "Web Data Tools",
   "icon": "icon.png",
-  "version": "0.23.0",
-  "description": "Sixty-one web-data tools for agents: stock analysis and smart money, brand mentions, jobs, hiring signals, news, public tenders, new laws and bills, Indian district notices, grants and funding calls, government updates, weather and disaster alerts, research papers and patents, field trends and idea validation, prediction markets, sports, lottery, podcasts, startup funding, property auctions, local business leads, clinical trials, CVEs, FDA device clearances, US healthcare providers, US import records, reviews, contacts, real estate, Shopify, exhibitors, events.",
+  "version": "0.24.0",
+  "description": "Sixty-six web-data tools for agents: stock analysis and smart money, brand mentions, jobs, hiring signals, news, public tenders, new laws and bills, Indian district notices, grants and funding calls, government updates, weather and disaster alerts, research papers and patents, field trends and idea validation, prediction markets, sports, lottery, podcasts, startup funding, property auctions, local business leads, clinical trials, CVEs, FDA device clearances, US healthcare providers, US import records, reviews, contacts, real estate, Shopify, exhibitors, events.",
   "long_description": "Runs ready-made Apify Actors (published by tacps126) on your own Apify account and returns clean JSON. Covers job postings from career pages, remote-job feeds, Wellfound, Dice, Indeed and Naukri, hiring signals, Google News, official government updates (US Federal Register, GOV.UK, European Commission, SEC, RBI, SEBI), public tenders and contract awards (US SAM.gov, EU TED, UK, France, Spain, Germany, Netherlands, Canada, Colombia, Australia, South Africa), research papers, preprints and patents, technology-field landscapes and idea validation, Trustpilot and app-store reviews, YouTube transcripts, new laws and bills, sanctions screening, product recalls, company registers, website contact details, German property listings, Shopify products and store analysis, trade-show exhibitor lists and upcoming events, prediction-market odds (Kalshi, Polymarket, Manifold, PredictIt), sports scores, box scores and betting lines, lottery results, podcasts, startup funding rounds, court and bank property auctions, local businesses by category and city, clinical trials (ClinicalTrials.gov), CVE vulnerabilities (NVD, CISA KEV, EPSS), FDA 510(k) and PMA device clearances, US healthcare providers (NPI Registry) and US import records (importers, suppliers, bills of lading). Two analyst prompts (field-opportunity-analysis, idea-validation) turn the research tools into a model-agnostic innovation analyst. You pay Apify per result (about $1-3 per 1,000); every call has a spend cap.",
   "author": {
     "name": "tacps126",
@@ -170,6 +170,10 @@
       "description": "Walmart.com products from searches, category links or product links: price, was-price, rating, review count, seller, stock and sponsored flag. With details on: brand, model, UPC, specifications, description and seller rating. Filter by price, rating and stock; sort like the site. Useful for price checks, assortment research and price/stock monitoring."
     },
     {
+      "name": "get_coles_products",
+      "description": "Coles (Australia) groceries from searches, category, specials or product links: price, was-price, special type and offer text, unit price, stock, aisle and category. With details on: barcode (GTIN), ingredients, allergens, country of origin and the nutrition panel. Useful for grocery price checks, specials tracking and FMCG research."
+    },
+    {
       "name": "analyze_shopify_stores",
       "description": "For each Shopify store: name, city and country, currency, product and collection counts, a catalog snapshot (price range and median, share on sale and in stock, top brands and product types, newest product) and its e-mails, phones and social profiles. Filter by size, price, activity and e-mail; sort by size or newest product. Non-Shopify sites are skipped for free."
     },
@@ -256,6 +260,18 @@
     {
       "name": "get_instagram_posts",
       "description": "Public Instagram data from usernames or post links: profile details with followers, following, bio and links, latest posts and reels with caption, hashtags, mentions, likes, comment count, post time, images, video, carousel items, tagged users, location, audio and a pinned flag, and optionally the comments under each post. No login. Useful for creator research, brand monitoring and social listening."
+    },
+    {
+      "name": "search_meta_ads",
+      "description": "Ads from the Meta Ad Library (Facebook, Instagram, Messenger, Threads) by advertiser or by words in the ad text: ad text, images and video, call to action, landing page, start and end dates, platforms and partnership creator. Filter by country, active status, date range and media type. Useful for competitor ad research and creative monitoring."
+    },
+    {
+      "name": "get_x_profiles",
+      "description": "Public X (Twitter) accounts from usernames, profile links or numeric user ids: bio, followers, following, post count, verified flag, join date, links, and the newest posts with text, likes, reposts, replies, views and media. No login. Useful for creator and brand research and social listening."
+    },
+    {
+      "name": "get_x_trends",
+      "description": "What is trending on X (Twitter) right now, worldwide or for a country or city: trend name, rank, post count where X shows it, and the place. Useful for news, marketing and social listening."
     },
     {
       "name": "search_app_stores",

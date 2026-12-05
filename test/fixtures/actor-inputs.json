@@ -813,6 +813,19 @@
     "proxyConfiguration",
     "debug"
   ],
+  "tacps126/coles-products": [
+    "searchTerms",
+    "startUrls",
+    "allSpecials",
+    "onlySpecials",
+    "includeDetails",
+    "maxItemsPerSource",
+    "maxItems",
+    "onlyChanges",
+    "monitorName",
+    "proxyConfiguration",
+    "debug"
+  ],
   "tacps126/shopify-store-analyzer": [
     "startUrls",
     "includeContacts",
@@ -1223,6 +1236,52 @@
     "debug",
     "delivery",
     "googleServiceAccountJson"
+  ],
+  "tacps126/meta-ad-library-scraper": [
+    "advertisers",
+    "keywords",
+    "country",
+    "activeStatus",
+    "dateFrom",
+    "dateTo",
+    "mediaType",
+    "metaPlatforms",
+    "metaAdDetails",
+    "maxAdsPerAdvertiser",
+    "maxItems",
+    "onlyNew",
+    "monitorName",
+    "proxyConfiguration",
+    "tenantId",
+    "debug",
+    "delivery",
+    "googleServiceAccountJson"
+  ],
+  "tacps126/twitter-profile-scraper": [
+    "startUrls",
+    "postsPerProfile",
+    "includeReplies",
+    "postsNewerThan",
+    "maxItems",
+    "onlyNew",
+    "monitorName",
+    "proxyConfiguration",
+    "tenantId",
+    "debug",
+    "delivery",
+    "googleServiceAccountJson"
+  ],
+  "tacps126/x-trends-scraper": [
+    "xTrendsPlaces",
+    "maxTrendsPerGeo",
+    "maxItems",
+    "onlyNew",
+    "monitorName",
+    "delivery",
+    "googleServiceAccountJson",
+    "proxyConfiguration",
+    "tenantId",
+    "debug"
   ],
   "tacps126/app-stores": [
     "searchTerms",

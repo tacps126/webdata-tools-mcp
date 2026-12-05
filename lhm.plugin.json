@@ -3905,6 +3905,116 @@
       }
     },
     {
+      "name": "get_coles_products",
+      "title": "Get products and specials from Coles",
+      "description": "Coles (Australia) groceries from searches, category, specials or product links: price, was-price, special type and offer text, unit price, stock, aisle and category. With details on: barcode (GTIN), ingredients, allergens, country of origin and the nutrition panel. Useful for grocery price checks, specials tracking and FMCG research. Runs the Apify Actor tacps126/coles-products on your Apify account (about $0.0015 per product, plus $0.0005 per product with full details; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queries": {
+            "description": "Search words as typed on coles.com.au, e.g. [\"tim tam\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "description": "Coles search, category (browse), specials or product links.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "all_specials": {
+            "default": false,
+            "description": "Every product on special across the store.",
+            "type": "boolean"
+          },
+          "only_specials": {
+            "default": false,
+            "description": "Keep only products with a special price or offer.",
+            "type": "boolean"
+          },
+          "include_details": {
+            "default": false,
+            "description": "Open each product page for barcode, ingredients, allergens and nutrition (extra cost per product).",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 50,
+            "description": "Maximum results to return (default 50, max 2000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get products and specials from Coles",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
       "name": "analyze_shopify_stores",
       "title": "Analyze Shopify stores (location, catalog, contacts)",
       "description": "For each Shopify store: name, city and country, currency, product and collection counts, a catalog snapshot (price range and median, share on sale and in stock, top brands and product types, newest product) and its e-mails, phones and social profiles. Filter by size, price, activity and e-mail; sort by size or newest product. Non-Shopify sites are skipped for free. Runs the Apify Actor tacps126/shopify-store-analyzer on your Apify account (about $0.004 per store; spend per call is capped at $0.5).",
@@ -6992,6 +7102,357 @@
       }
     },
     {
+      "name": "search_meta_ads",
+      "title": "Search the Meta Ad Library",
+      "description": "Ads from the Meta Ad Library (Facebook, Instagram, Messenger, Threads) by advertiser or by words in the ad text: ad text, images and video, call to action, landing page, start and end dates, platforms and partnership creator. Filter by country, active status, date range and media type. Useful for competitor ad research and creative monitoring. Runs the Apify Actor tacps126/meta-ad-library-scraper on your Apify account (about $0.0005 per ad; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "advertisers": {
+            "description": "Facebook Page links, Page IDs or brand names, e.g. [\"Allbirds\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keywords": {
+            "description": "Words to find in ad text, from any advertiser, e.g. [\"running shoes\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "country": {
+            "default": "US",
+            "description": "Two-letter country code where the ads ran (US, GB, DE, IN...) or ALL.",
+            "type": "string"
+          },
+          "active_status": {
+            "default": "active",
+            "description": "Ads running now, or every ad in the library.",
+            "type": "string",
+            "enum": [
+              "active",
+              "all"
+            ]
+          },
+          "date_from": {
+            "description": "Only ads shown on or after this date (2026-10-01) or within a period (\"30 days\").",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "Only ads shown on or before this date.",
+            "type": "string"
+          },
+          "media_type": {
+            "default": "all",
+            "description": "Only ads of this kind.",
+            "type": "string",
+            "enum": [
+              "all",
+              "image",
+              "video",
+              "text"
+            ]
+          },
+          "platforms": {
+            "description": "Only ads shown on these Meta surfaces. Empty = all.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "facebook",
+                "instagram",
+                "messenger",
+                "audience_network",
+                "threads"
+              ]
+            }
+          },
+          "max_items": {
+            "default": 50,
+            "description": "Maximum results to return (default 50, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search the Meta Ad Library",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_x_profiles",
+      "title": "Get X (Twitter) profiles and latest posts",
+      "description": "Public X (Twitter) accounts from usernames, profile links or numeric user ids: bio, followers, following, post count, verified flag, join date, links, and the newest posts with text, likes, reposts, replies, views and media. No login. Useful for creator and brand research and social listening. Runs the Apify Actor tacps126/twitter-profile-scraper on your Apify account (about $0.0004 per profile, $0.0002 per post; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accounts": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Usernames (NASA or @NASA), profile links or numeric user ids."
+          },
+          "posts_per_profile": {
+            "default": 20,
+            "description": "Newest posts per account (0 = profile only).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "include_replies": {
+            "default": false,
+            "description": "Also return the account's replies to other people.",
+            "type": "boolean"
+          },
+          "posts_newer_than": {
+            "description": "Only posts from this date on, e.g. 2026-11-01.",
+            "type": "string"
+          },
+          "max_items": {
+            "default": 100,
+            "description": "Maximum results to return (default 100, max 2000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "accounts"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get X (Twitter) profiles and latest posts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_x_trends",
+      "title": "Get X (Twitter) trending topics by country",
+      "description": "What is trending on X (Twitter) right now, worldwide or for a country or city: trend name, rank, post count where X shows it, and the place. Useful for news, marketing and social listening. Runs the Apify Actor tacps126/x-trends-scraper on your Apify account (about $0.0002 per trend; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "places": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "worldwide, a country code or name (US, India) or a city, e.g. [\"worldwide\", \"US\"]."
+          },
+          "max_per_place": {
+            "default": 20,
+            "description": "Trends per place, in X order (X lists up to 50).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "max_items": {
+            "default": 100,
+            "description": "Maximum results to return (default 100, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "places"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get X (Twitter) trending topics by country",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
       "name": "search_app_stores",
       "title": "Search the App Store and Google Play",
       "description": "Apps from the Apple App Store and Google Play by search words, app links or top charts: name, developer, rating, rating count, price, category, release and update dates, size, version, description and store link. Useful for app market research, ASO and competitor tracking. Runs the Apify Actor tacps126/app-stores on your Apify account (about $0.0006 per app; spend per call is capped at $0.5).",
@@ -8090,5 +8551,5 @@
       }
     }
   ],
-  "version": "0.23.0"
+  "version": "0.24.0"
 }

@@ -905,6 +905,37 @@ export const TOOLS = [
     check: (a) => ((a.queries && a.queries.length) || (a.links && a.links.length) ? null : 'Give at least one search (queries) or one link (links).'),
   },
   {
+    name: 'get_coles_products',
+    actor: 'tacps126/coles-products',
+    title: 'Get products and specials from Coles',
+    price: 'about $0.0015 per product, plus $0.0005 per product with full details',
+    description:
+      'Coles (Australia) groceries from searches, category, specials or product links: price, was-price, special type and offer text, unit price, stock, aisle and category. With details on: barcode (GTIN), ingredients, allergens, country of origin and the nutrition panel. Useful for grocery price checks, specials tracking and FMCG research.',
+    shape: {
+      queries: z.array(z.string()).optional().describe('Search words as typed on coles.com.au, e.g. ["tim tam"].'),
+      links: z.array(z.string()).optional().describe('Coles search, category (browse), specials or product links.'),
+      all_specials: z.boolean().default(false).describe('Every product on special across the store.'),
+      only_specials: z.boolean().default(false).describe('Keep only products with a special price or offer.'),
+      include_details: z.boolean().default(false).describe('Open each product page for barcode, ingredients, allergens and nutrition (extra cost per product).'),
+      max_items: maxItems(50, 2000),
+    },
+    map: (a) =>
+      clean({
+        searchTerms: a.queries,
+        startUrls: a.links,
+        allSpecials: a.all_specials || undefined,
+        onlySpecials: a.only_specials || undefined,
+        includeDetails: a.include_details || undefined,
+        maxItemsPerSource: a.max_items,
+        maxItems: a.max_items,
+      }),
+    limit: (a) => a.max_items,
+    check: (a) =>
+      (a.queries && a.queries.length) || (a.links && a.links.length) || a.all_specials
+        ? null
+        : 'Give a search (queries), a link (links) or all_specials: true.',
+  },
+  {
     name: 'analyze_shopify_stores',
     actor: 'tacps126/shopify-store-analyzer',
     title: 'Analyze Shopify stores (location, catalog, contacts)',
@@ -1607,6 +1638,87 @@ export const TOOLS = [
       }),
     limit: (a) => a.max_items,
     check: (a) => ((a.profiles && a.profiles.length) || (a.post_urls && a.post_urls.length) ? null : 'Give at least one profile (profiles) or post link (post_urls).'),
+  },
+  {
+    name: 'search_meta_ads',
+    actor: 'tacps126/meta-ad-library-scraper',
+    title: 'Search the Meta Ad Library',
+    price: 'about $0.0005 per ad',
+    description:
+      'Ads from the Meta Ad Library (Facebook, Instagram, Messenger, Threads) by advertiser or by words in the ad text: ad text, images and video, call to action, landing page, start and end dates, platforms and partnership creator. Filter by country, active status, date range and media type. Useful for competitor ad research and creative monitoring.',
+    shape: {
+      advertisers: z.array(z.string()).optional().describe('Facebook Page links, Page IDs or brand names, e.g. ["Allbirds"].'),
+      keywords: z.array(z.string()).optional().describe('Words to find in ad text, from any advertiser, e.g. ["running shoes"].'),
+      country: z.string().default('US').describe('Two-letter country code where the ads ran (US, GB, DE, IN...) or ALL.'),
+      active_status: z.enum(['active', 'all']).default('active').describe('Ads running now, or every ad in the library.'),
+      date_from: z.string().optional().describe('Only ads shown on or after this date (2026-10-01) or within a period ("30 days").'),
+      date_to: z.string().optional().describe('Only ads shown on or before this date.'),
+      media_type: z.enum(['all', 'image', 'video', 'text']).default('all').describe('Only ads of this kind.'),
+      platforms: z
+        .array(z.enum(['facebook', 'instagram', 'messenger', 'audience_network', 'threads']))
+        .optional()
+        .describe('Only ads shown on these Meta surfaces. Empty = all.'),
+      max_items: maxItems(50, 1000),
+    },
+    map: (a) =>
+      clean({
+        advertisers: a.advertisers,
+        keywords: a.keywords,
+        country: a.country,
+        activeStatus: a.active_status,
+        dateFrom: a.date_from,
+        dateTo: a.date_to,
+        mediaType: a.media_type,
+        metaPlatforms: a.platforms,
+        maxAdsPerAdvertiser: a.max_items,
+        maxItems: a.max_items,
+      }),
+    limit: (a) => a.max_items,
+    check: (a) => ((a.advertisers && a.advertisers.length) || (a.keywords && a.keywords.length) ? null : 'Give at least one advertiser or keyword.'),
+  },
+  {
+    name: 'get_x_profiles',
+    actor: 'tacps126/twitter-profile-scraper',
+    title: 'Get X (Twitter) profiles and latest posts',
+    price: 'about $0.0004 per profile, $0.0002 per post',
+    description:
+      'Public X (Twitter) accounts from usernames, profile links or numeric user ids: bio, followers, following, post count, verified flag, join date, links, and the newest posts with text, likes, reposts, replies, views and media. No login. Useful for creator and brand research and social listening.',
+    shape: {
+      accounts: strings('Usernames (NASA or @NASA), profile links or numeric user ids.'),
+      posts_per_profile: z.number().int().min(0).max(1000).default(20).describe('Newest posts per account (0 = profile only).'),
+      include_replies: z.boolean().default(false).describe("Also return the account's replies to other people."),
+      posts_newer_than: z.string().optional().describe('Only posts from this date on, e.g. 2026-11-01.'),
+      max_items: maxItems(100, 2000),
+    },
+    map: (a) =>
+      clean({
+        startUrls: a.accounts,
+        postsPerProfile: a.posts_per_profile,
+        includeReplies: a.include_replies || undefined,
+        postsNewerThan: a.posts_newer_than,
+        maxItems: a.max_items,
+      }),
+    limit: (a) => a.max_items,
+  },
+  {
+    name: 'get_x_trends',
+    actor: 'tacps126/x-trends-scraper',
+    title: 'Get X (Twitter) trending topics by country',
+    price: 'about $0.0002 per trend',
+    description:
+      'What is trending on X (Twitter) right now, worldwide or for a country or city: trend name, rank, post count where X shows it, and the place. Useful for news, marketing and social listening.',
+    shape: {
+      places: strings('worldwide, a country code or name (US, India) or a city, e.g. ["worldwide", "US"].'),
+      max_per_place: z.number().int().min(1).max(50).default(20).describe('Trends per place, in X order (X lists up to 50).'),
+      max_items: maxItems(100, 1000),
+    },
+    map: (a) =>
+      clean({
+        xTrendsPlaces: a.places,
+        maxTrendsPerGeo: a.max_per_place,
+        maxItems: a.max_items,
+      }),
+    limit: (a) => a.max_items,
   },
   {
     name: 'search_app_stores',

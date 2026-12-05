@@ -8,7 +8,7 @@
 [![Smithery](https://img.shields.io/badge/Smithery-tacps126%2Fwebdata--tools--mcp-ff5601)](https://smithery.ai/servers/tacps126/webdata-tools-mcp)
 [![webdata-tools-mcp MCP server](https://glama.ai/mcp/servers/tacps126/webdata-tools-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tacps126/webdata-tools-mcp)
 
-An [MCP](https://modelcontextprotocol.io) server that gives AI agents sixty-one web-data tools: stock
+An [MCP](https://modelcontextprotocol.io) server that gives AI agents sixty-six web-data tools: stock
 analysis (verdicts, technicals, rules, watchlist alerts), smart money (13F funds, insiders, Congress trades, options,
 futures positioning), brand mentions, job
 postings (company career sites, remote jobs, startups on Wellfound, US tech jobs on Dice, Indeed,
@@ -57,6 +57,7 @@ anywhere except Apify.
 | `search_german_property_listings` | Rent/buy listings in Germany and Austria (ImmoScout24) | $0.95 / 1,000 listings | [immobilienscout24-scraper](https://apify.com/tacps126/immobilienscout24-scraper) |
 | `get_shopify_products` | Prices, discounts, stock, variants from Shopify stores; filter and sort across stores (best deals first) | $0.40 / 1,000 products | [shopify-products](https://apify.com/tacps126/shopify-products) |
 | `get_walmart_products` | Walmart products with price, was-price, rating, seller and stock; optional full details (brand, UPC, specs) | $3 / 1,000 products, +$2.20 / 1,000 with details | [walmart-products](https://apify.com/tacps126/walmart-products) |
+| `get_coles_products` | Coles (Australia) groceries with price, was-price, specials, unit price and stock; optional barcode, ingredients and nutrition | $1.50 / 1,000 products, +$0.50 / 1,000 with details | [coles-products](https://apify.com/tacps126/coles-products) |
 | `get_amazon_products` | Amazon products on 14 marketplaces: price, list price, rating, bought last month, sponsored; optional full details (brand, features, specs, seller) | $1 / 1,000 results, or $2.50 / 1,000 with full details | [amazon-products](https://apify.com/tacps126/amazon-products) |
 | `get_facebook_pages` | Facebook Page details: categories, e-mail, phone, address, websites, social accounts, followers, rating, services | $3 / 1,000 pages | [facebook-pages](https://apify.com/tacps126/facebook-pages) |
 | `get_threads_posts` | Threads profiles, posts and replies: followers, text, media, likes, replies, reposts | $1.50 / 1,000 profiles or posts, $1 / 1,000 replies | [threads-scraper](https://apify.com/tacps126/threads-scraper) |
@@ -64,6 +65,9 @@ anywhere except Apify.
 | `find_music_artists` | SoundCloud and Spotify artists: verified, independent or signed, followers, monthly listeners, releases, concerts, socials, emails, lead score | $2.50 / 1,000 artists, $1 / 1,000 tracks | [media-profiles](https://apify.com/tacps126/media-profiles) |
 | `find_creators` | YouTube, Instagram, TikTok and Vimeo creators: followers, average views, engagement rate, last post, socials, emails, lead score | $2 / 1,000 creators, $1 / 1,000 videos or posts | [creator-finder](https://apify.com/tacps126/creator-finder) |
 | `get_instagram_posts` | Instagram profiles, posts, reels and comments: followers, caption, likes, comments count, media, pinned flag | $1.50 / 1,000 profiles or posts, $0.80 / 1,000 comments | [instagram-scraper](https://apify.com/tacps126/instagram-scraper) |
+| `search_meta_ads` | Meta Ad Library ads by advertiser or keyword: text, media, call to action, landing page, dates, platforms | $0.50 / 1,000 ads | [meta-ad-library-scraper](https://apify.com/tacps126/meta-ad-library-scraper) |
+| `get_x_profiles` | X (Twitter) profiles and latest posts by username, link or numeric id: followers, bio, likes, reposts, views | $0.40 / 1,000 profiles, $0.20 / 1,000 posts | [twitter-profile-scraper](https://apify.com/tacps126/twitter-profile-scraper) |
+| `get_x_trends` | X (Twitter) trending topics worldwide or by country or city, with rank and post count | $0.20 / 1,000 trends | [x-trends-scraper](https://apify.com/tacps126/x-trends-scraper) |
 | `search_app_stores` | App Store and Google Play apps by search, link or top chart: rating, price, category, developer, updates | $0.60 / 1,000 apps | [app-stores](https://apify.com/tacps126/app-stores) |
 | `get_website_markdown` | Any website or search results as clean Markdown for RAG and agents | $1 / 1,000 pages | [website-markdown](https://apify.com/tacps126/website-markdown) |
 | `search_web_for_rag` | Web search that reads the top results as Markdown, ready for a prompt | $1 / 1,000 pages | [rag-web-search](https://apify.com/tacps126/rag-web-search) |
