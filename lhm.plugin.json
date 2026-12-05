@@ -4015,6 +4015,161 @@
       }
     },
     {
+      "name": "get_mercadolibre_products",
+      "title": "Get products from MercadoLibre (Latin America)",
+      "description": "MercadoLibre and Mercado Livre products in 18 Latin American countries (Argentina, Brazil, Mexico, Chile, Colombia and more) from searches or links: price, original price, discount, installments, free shipping, seller, rating, reviews and units sold. With details on: brand, model, condition, stock, seller reputation, specifications and description. Useful for LATAM price checks, competitor and seller research and price monitoring. Runs the Apify Actor tacps126/mercadolibre-scraper on your Apify account (about $0.0025 per product, plus $0.006 per product with full details; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queries": {
+            "description": "Search words as typed on the site, e.g. [\"iphone 15\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "country": {
+            "default": "AR",
+            "description": "Country site for the search words (ISO code). Links can be from any country.",
+            "type": "string",
+            "enum": [
+              "AR",
+              "BR",
+              "MX",
+              "CO",
+              "CL",
+              "PE",
+              "UY",
+              "EC",
+              "VE",
+              "BO",
+              "PY",
+              "CR",
+              "DO",
+              "GT",
+              "HN",
+              "NI",
+              "PA",
+              "SV"
+            ]
+          },
+          "links": {
+            "description": "MercadoLibre search, category, store or product links from any country site.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sort_by": {
+            "default": "relevance",
+            "description": "Order of search results.",
+            "type": "string",
+            "enum": [
+              "relevance",
+              "price_low",
+              "price_high"
+            ]
+          },
+          "min_price": {
+            "description": "Lowest price to keep, in the local currency.",
+            "type": "number",
+            "minimum": 0
+          },
+          "max_price": {
+            "description": "Highest price to keep, in the local currency.",
+            "type": "number",
+            "minimum": 0
+          },
+          "free_shipping_only": {
+            "default": false,
+            "description": "Keep only products with free shipping.",
+            "type": "boolean"
+          },
+          "discounted_only": {
+            "default": false,
+            "description": "Keep only products with a discount.",
+            "type": "boolean"
+          },
+          "include_details": {
+            "default": false,
+            "description": "Open each product page for brand, model, condition, stock and specifications (extra cost per product).",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 50,
+            "description": "Maximum results to return (default 50, max 2000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get products from MercadoLibre (Latin America)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
       "name": "analyze_shopify_stores",
       "title": "Analyze Shopify stores (location, catalog, contacts)",
       "description": "For each Shopify store: name, city and country, currency, product and collection counts, a catalog snapshot (price range and median, share on sale and in stock, top brands and product types, newest product) and its e-mails, phones and social profiles. Filter by size, price, activity and e-mail; sort by size or newest product. Non-Shopify sites are skipped for free. Runs the Apify Actor tacps126/shopify-store-analyzer on your Apify account (about $0.004 per store; spend per call is capped at $0.5).",
@@ -8551,5 +8706,5 @@
       }
     }
   ],
-  "version": "0.24.0"
+  "version": "0.25.0"
 }

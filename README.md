@@ -8,7 +8,7 @@
 [![Smithery](https://img.shields.io/badge/Smithery-tacps126%2Fwebdata--tools--mcp-ff5601)](https://smithery.ai/servers/tacps126/webdata-tools-mcp)
 [![webdata-tools-mcp MCP server](https://glama.ai/mcp/servers/tacps126/webdata-tools-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tacps126/webdata-tools-mcp)
 
-An [MCP](https://modelcontextprotocol.io) server that gives AI agents sixty-six web-data tools: stock
+An [MCP](https://modelcontextprotocol.io) server that gives AI agents sixty-seven web-data tools: stock
 analysis (verdicts, technicals, rules, watchlist alerts), smart money (13F funds, insiders, Congress trades, options,
 futures positioning), brand mentions, job
 postings (company career sites, remote jobs, startups on Wellfound, US tech jobs on Dice, Indeed,
@@ -58,6 +58,7 @@ anywhere except Apify.
 | `get_shopify_products` | Prices, discounts, stock, variants from Shopify stores; filter and sort across stores (best deals first) | $0.40 / 1,000 products | [shopify-products](https://apify.com/tacps126/shopify-products) |
 | `get_walmart_products` | Walmart products with price, was-price, rating, seller and stock; optional full details (brand, UPC, specs) | $3 / 1,000 products, +$2.20 / 1,000 with details | [walmart-products](https://apify.com/tacps126/walmart-products) |
 | `get_coles_products` | Coles (Australia) groceries with price, was-price, specials, unit price and stock; optional barcode, ingredients and nutrition | $1.50 / 1,000 products, +$0.50 / 1,000 with details | [coles-products](https://apify.com/tacps126/coles-products) |
+| `get_mercadolibre_products` | MercadoLibre products in 18 Latin American countries: price, discount, installments, shipping, seller, sold count; optional specs and seller reputation | $2.50 / 1,000 products, +$6 / 1,000 with details | [mercadolibre-scraper](https://apify.com/tacps126/mercadolibre-scraper) |
 | `get_amazon_products` | Amazon products on 14 marketplaces: price, list price, rating, bought last month, sponsored; optional full details (brand, features, specs, seller) | $1 / 1,000 results, or $2.50 / 1,000 with full details | [amazon-products](https://apify.com/tacps126/amazon-products) |
 | `get_facebook_pages` | Facebook Page details: categories, e-mail, phone, address, websites, social accounts, followers, rating, services | $3 / 1,000 pages | [facebook-pages](https://apify.com/tacps126/facebook-pages) |
 | `get_threads_posts` | Threads profiles, posts and replies: followers, text, media, likes, replies, reposts | $1.50 / 1,000 profiles or posts, $1 / 1,000 replies | [threads-scraper](https://apify.com/tacps126/threads-scraper) |

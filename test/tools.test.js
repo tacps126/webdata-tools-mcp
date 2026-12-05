@@ -39,6 +39,7 @@ const SAMPLE = {
   get_shopify_products: { stores: ['allbirds.com'], only_on_sale: true },
   get_walmart_products: { queries: ['air fryer'], max_items: 10 },
   get_coles_products: { queries: ['tim tam'], max_items: 10 },
+  get_mercadolibre_products: { queries: ['iphone 15'], country: 'BR', max_items: 10 },
   search_meta_ads: { advertisers: ['Allbirds'], max_items: 10 },
   get_x_profiles: { accounts: ['NASA'], posts_per_profile: 5 },
   get_x_trends: { places: ['worldwide'], max_per_place: 10 },

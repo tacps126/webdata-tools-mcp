@@ -826,6 +826,24 @@
     "proxyConfiguration",
     "debug"
   ],
+  "tacps126/mercadolibre-scraper": [
+    "searchTerms",
+    "country",
+    "startUrls",
+    "sortBy",
+    "minPrice",
+    "maxPrice",
+    "freeShippingOnly",
+    "discountedOnly",
+    "includeSponsored",
+    "includeDetails",
+    "maxItemsPerSource",
+    "maxItems",
+    "onlyChanges",
+    "monitorName",
+    "proxyConfiguration",
+    "debug"
+  ],
   "tacps126/shopify-store-analyzer": [
     "startUrls",
     "includeContacts",

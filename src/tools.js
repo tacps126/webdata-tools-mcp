@@ -936,6 +936,45 @@ export const TOOLS = [
         : 'Give a search (queries), a link (links) or all_specials: true.',
   },
   {
+    name: 'get_mercadolibre_products',
+    actor: 'tacps126/mercadolibre-scraper',
+    title: 'Get products from MercadoLibre (Latin America)',
+    price: 'about $0.0025 per product, plus $0.006 per product with full details',
+    description:
+      'MercadoLibre and Mercado Livre products in 18 Latin American countries (Argentina, Brazil, Mexico, Chile, Colombia and more) from searches or links: price, original price, discount, installments, free shipping, seller, rating, reviews and units sold. With details on: brand, model, condition, stock, seller reputation, specifications and description. Useful for LATAM price checks, competitor and seller research and price monitoring.',
+    shape: {
+      queries: z.array(z.string()).optional().describe('Search words as typed on the site, e.g. ["iphone 15"].'),
+      country: z
+        .enum(['AR', 'BR', 'MX', 'CO', 'CL', 'PE', 'UY', 'EC', 'VE', 'BO', 'PY', 'CR', 'DO', 'GT', 'HN', 'NI', 'PA', 'SV'])
+        .default('AR')
+        .describe('Country site for the search words (ISO code). Links can be from any country.'),
+      links: z.array(z.string()).optional().describe('MercadoLibre search, category, store or product links from any country site.'),
+      sort_by: z.enum(['relevance', 'price_low', 'price_high']).default('relevance').describe('Order of search results.'),
+      min_price: z.number().min(0).optional().describe('Lowest price to keep, in the local currency.'),
+      max_price: z.number().min(0).optional().describe('Highest price to keep, in the local currency.'),
+      free_shipping_only: z.boolean().default(false).describe('Keep only products with free shipping.'),
+      discounted_only: z.boolean().default(false).describe('Keep only products with a discount.'),
+      include_details: z.boolean().default(false).describe('Open each product page for brand, model, condition, stock and specifications (extra cost per product).'),
+      max_items: maxItems(50, 2000),
+    },
+    map: (a) =>
+      clean({
+        searchTerms: a.queries,
+        country: a.country,
+        startUrls: a.links,
+        sortBy: a.sort_by,
+        minPrice: a.min_price,
+        maxPrice: a.max_price,
+        freeShippingOnly: a.free_shipping_only || undefined,
+        discountedOnly: a.discounted_only || undefined,
+        includeDetails: a.include_details || undefined,
+        maxItemsPerSource: a.max_items,
+        maxItems: a.max_items,
+      }),
+    limit: (a) => a.max_items,
+    check: (a) => ((a.queries && a.queries.length) || (a.links && a.links.length) ? null : 'Give at least one search (queries) or one link (links).'),
+  },
+  {
     name: 'analyze_shopify_stores',
     actor: 'tacps126/shopify-store-analyzer',
     title: 'Analyze Shopify stores (location, catalog, contacts)',
