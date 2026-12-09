@@ -40,6 +40,8 @@ const SAMPLE = {
   get_walmart_products: { queries: ['air fryer'], max_items: 10 },
   get_coles_products: { queries: ['tim tam'], max_items: 10 },
   get_mercadolibre_products: { queries: ['iphone 15'], country: 'BR', max_items: 10 },
+  get_home_depot_products: { queries: ['cordless drill'], zip_code: '30339', max_items: 10 },
+  search_china_wholesale: { queries: ['led strip light'], sites: ['alibaba', 'aliexpress'], max_items: 10 },
   search_meta_ads: { advertisers: ['Allbirds'], max_items: 10 },
   get_x_profiles: { accounts: ['NASA'], posts_per_profile: 5 },
   get_x_trends: { places: ['worldwide'], max_per_place: 10 },

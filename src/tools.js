@@ -201,7 +201,7 @@ export const TOOLS = [
     name: 'search_indeed_jobs',
     actor: 'tacps126/indeed-jobs',
     title: 'Search Indeed jobs',
-    price: 'about $0.0015 per job (back to $0.003 on 6 Dec 2026)',
+    price: 'about $0.003 per job',
     description:
       'Search Indeed job listings by keyword and location in 9 countries (us, uk, ca, au, ie, de, fr, nl, sg): title, company, location, salary, job type, benefits, skills, apply link and (with details) the full job description.',
     shape: {
@@ -973,6 +973,112 @@ export const TOOLS = [
       }),
     limit: (a) => a.max_items,
     check: (a) => ((a.queries && a.queries.length) || (a.links && a.links.length) ? null : 'Give at least one search (queries) or one link (links).'),
+  },
+  {
+    name: 'get_home_depot_products',
+    actor: 'tacps126/home-depot-products',
+    title: 'Get products, store stock and reviews from Home Depot',
+    price: 'about $0.001 per product, plus $0.002 per product with full details',
+    description:
+      'Home Depot (US) products with price, was-price, discount and pickup/delivery stock at any store or ZIP code, plus specifications, warranty, manuals, customer reviews, Q&A, nearby stores and installation cost guides. Useful for US retail price checks, local store stock tracking and contractor sourcing.',
+    shape: {
+      queries: z.array(z.string()).optional().describe('Search words or model numbers as typed on homedepot.com, e.g. ["cordless drill"].'),
+      links: z.array(z.string()).optional().describe('Home Depot product, category, search or installation service links, or Internet # product IDs.'),
+      departments: z.array(z.string()).optional().describe('Department slugs (e.g. ["power_tools", "paint", "appliances"]).'),
+      zip_code: z.string().optional().describe('5-digit US ZIP code for local store prices and stock.'),
+      store_ids: z.array(z.string()).optional().describe('Specific Home Depot store numbers (e.g. ["121"]).'),
+      stores_near_zip: z.number().int().min(1).max(10).default(1).describe('How many nearest stores to check stock at.'),
+      brands: z.array(z.string()).optional().describe('Filter by brand names (e.g. ["DEWALT"]).'),
+      sort_by: z.enum(['best_match', 'top_sellers', 'price_low', 'price_high', 'top_rated']).default('best_match').describe('Order of search results.'),
+      min_price: z.number().min(0).optional().describe('Lowest price to keep, in USD.'),
+      max_price: z.number().min(0).optional().describe('Highest price to keep, in USD.'),
+      min_rating: z.number().min(0).max(5).optional().describe('Lowest star rating to keep, e.g. 4.'),
+      on_sale_only: z.boolean().default(false).describe('Keep only products with a was-price.'),
+      in_stock_only: z.boolean().default(false).describe('Keep only products in stock for pickup or delivery.'),
+      include_details: z.boolean().default(false).describe('Add full product details: specs, highlights, warranty, manuals and all media (extra cost per product).'),
+      max_reviews: z.number().int().min(0).max(3000).default(0).describe('Customer reviews to include per product (extra cost per review).'),
+      max_questions: z.number().int().min(0).max(200).default(0).describe('Customer Q&A to include per product (extra cost per question).'),
+      services: z.array(z.string()).optional().describe('Installation services and cost guides to search (e.g. ["water heater"] or ["all"]).'),
+      list_stores: z.boolean().default(false).describe('Also output Home Depot store locations near zip_code.'),
+      max_items: maxItems(50, 1000),
+    },
+    map: (a) =>
+      clean({
+        searchQueries: a.queries,
+        startUrls: a.links,
+        departments: a.departments,
+        zipCode: a.zip_code,
+        storeIds: a.store_ids,
+        storesNearZip: a.stores_near_zip,
+        brands: a.brands,
+        sortBy: a.sort_by,
+        minPrice: a.min_price,
+        maxPrice: a.max_price,
+        minRating: a.min_rating,
+        onSaleOnly: a.on_sale_only || undefined,
+        inStockOnly: a.in_stock_only || undefined,
+        includeDetails: a.include_details || undefined,
+        maxReviewsPerProduct: a.max_reviews || undefined,
+        maxQuestionsPerProduct: a.max_questions || undefined,
+        services: a.services,
+        listStores: a.list_stores || undefined,
+        maxItemsPerSearch: a.max_items,
+        maxItems: a.max_items,
+      }),
+    limit: (a) => a.max_items,
+    check: (a) =>
+      (a.queries && a.queries.length) ||
+      (a.links && a.links.length) ||
+      (a.departments && a.departments.length) ||
+      (a.services && a.services.length) ||
+      (a.list_stores && a.zip_code)
+        ? null
+        : 'Give queries, links, departments, services, or list_stores with zip_code.',
+  },
+  {
+    name: 'search_china_wholesale',
+    actor: 'tacps126/china-sourcing',
+    title: 'Search Alibaba, AliExpress and 1688 wholesale products',
+    price: 'about $0.0025 per search result, or $0.004 per full product',
+    description:
+      'Search Alibaba.com and AliExpress by keyword and read Alibaba and 1688 product pages in one schema: price range, quantity-break price tiers, MOQ, unit, sold count, rating, supplier name, country, years on platform, on-time delivery, response time, attributes and variants. Useful for product sourcing, supplier comparison and landed-cost research.',
+    shape: {
+      queries: z.array(z.string()).optional().describe('Product keywords in English to search on Alibaba and AliExpress, e.g. ["led strip light"].'),
+      sites: z.array(z.enum(['alibaba', 'aliexpress'])).default(['alibaba', 'aliexpress']).describe('Marketplaces to search for queries.'),
+      product_urls: z.array(z.string()).optional().describe('Alibaba product URLs, 1688 offer URLs (detail.1688.com/offer/<id>.html), or bare 1688 offer IDs.'),
+      include_details: z.boolean().default(false).describe('Also read each Alibaba result product page for price tiers, attributes, variants and supplier signals (billed as full product).'),
+      currency: z.enum(['USD', 'EUR', 'GBP']).default('USD').describe('Currency for Alibaba and AliExpress prices (1688 prices are always in CNY).'),
+      min_price: z.number().min(0).optional().describe('Lowest price to keep.'),
+      max_price: z.number().min(0).optional().describe('Highest price to keep.'),
+      min_moq: z.number().int().min(1).optional().describe('Minimum order quantity from.'),
+      max_moq: z.number().int().min(1).optional().describe('Minimum order quantity up to (e.g. 10 for small test orders).'),
+      min_rating: z.number().min(0).max(5).optional().describe('Lowest rating to keep.'),
+      min_orders: z.number().int().min(0).optional().describe('Minimum orders sold (AliExpress).'),
+      supplier_countries: z.array(z.string()).optional().describe('Two-letter supplier country codes (e.g. ["CN", "IN", "VN"]).'),
+      max_items: maxItems(50, 2000),
+    },
+    map: (a) =>
+      clean({
+        searchTerms: a.queries,
+        sites: a.sites,
+        productUrls: a.product_urls,
+        includeDetails: a.include_details || undefined,
+        currency: a.currency,
+        minPrice: a.min_price,
+        maxPrice: a.max_price,
+        minMoq: a.min_moq,
+        maxMoq: a.max_moq,
+        minRating: a.min_rating,
+        minOrders: a.min_orders,
+        supplierCountries: a.supplier_countries,
+        maxItemsPerSearch: a.max_items,
+        maxItems: a.max_items,
+      }),
+    limit: (a) => a.max_items,
+    check: (a) =>
+      (a.queries && a.queries.length) || (a.product_urls && a.product_urls.length)
+        ? null
+        : 'Give at least one search term (queries) or one product link / 1688 offer ID (product_urls).',
   },
   {
     name: 'analyze_shopify_stores',

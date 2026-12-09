@@ -8,7 +8,7 @@
 [![Smithery](https://img.shields.io/badge/Smithery-tacps126%2Fwebdata--tools--mcp-ff5601)](https://smithery.ai/servers/tacps126/webdata-tools-mcp)
 [![webdata-tools-mcp MCP server](https://glama.ai/mcp/servers/tacps126/webdata-tools-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tacps126/webdata-tools-mcp)
 
-An [MCP](https://modelcontextprotocol.io) server that gives AI agents sixty-seven web-data tools: stock
+An [MCP](https://modelcontextprotocol.io) server that gives AI agents sixty-nine web-data tools: stock
 analysis (verdicts, technicals, rules, watchlist alerts), smart money (13F funds, insiders, Congress trades, options,
 futures positioning), brand mentions, job
 postings (company career sites, remote jobs, startups on Wellfound, US tech jobs on Dice, Indeed,
@@ -32,7 +32,7 @@ anywhere except Apify.
 | `find_remote_jobs` | Remote jobs from company job boards plus the Remote OK, Jobicy, Working Nomads and Himalayas feeds | $2 / 1,000 jobs | [remote-jobs-scraper](https://apify.com/tacps126/remote-jobs-scraper) |
 | `search_startup_jobs` | Startup jobs on Wellfound by role and city: salary and equity, startup size and pitch | $2 / 1,000 jobs | [wellfound-jobs-scraper](https://apify.com/tacps126/wellfound-jobs-scraper) |
 | `search_tech_jobs` | US tech jobs on Dice: salary, employer type, Easy Apply, remote flag | $0.55 / 1,000 jobs | [dice-jobs-scraper](https://apify.com/tacps126/dice-jobs-scraper) |
-| `search_indeed_jobs` | Indeed listings in 9 countries | $1.50 / 1,000 jobs (back to $3 on 6 Dec 2026) | [indeed-jobs](https://apify.com/tacps126/indeed-jobs) |
+| `search_indeed_jobs` | Indeed listings in 9 countries | $3 / 1,000 jobs | [indeed-jobs](https://apify.com/tacps126/indeed-jobs) |
 | `search_naukri_jobs` | Naukri.com jobs (India): full description, salary in rupees, experience, rating | $1.50 / 1,000 jobs | [naukri-jobs-scraper](https://apify.com/tacps126/naukri-jobs-scraper) |
 | `search_europe_jobs` | Jobs from Europe's main job boards in one format, optional AI job match | $1 / 1,000 jobs | [europe-jobs-scraper](https://apify.com/tacps126/europe-jobs-scraper) |
 | `search_asia_pacific_jobs` | Jobs from Asia-Pacific job boards in one format, optional AI job match | $0.80 / 1,000 jobs | [asia-pacific-jobs-scraper](https://apify.com/tacps126/asia-pacific-jobs-scraper) |
@@ -59,6 +59,8 @@ anywhere except Apify.
 | `get_walmart_products` | Walmart products with price, was-price, rating, seller and stock; optional full details (brand, UPC, specs) | $3 / 1,000 products, +$2.20 / 1,000 with details | [walmart-products](https://apify.com/tacps126/walmart-products) |
 | `get_coles_products` | Coles (Australia) groceries with price, was-price, specials, unit price and stock; optional barcode, ingredients and nutrition | $1.50 / 1,000 products, +$0.50 / 1,000 with details | [coles-products](https://apify.com/tacps126/coles-products) |
 | `get_mercadolibre_products` | MercadoLibre products in 18 Latin American countries: price, discount, installments, shipping, seller, sold count; optional specs and seller reputation | $2.50 / 1,000 products, +$6 / 1,000 with details | [mercadolibre-scraper](https://apify.com/tacps126/mercadolibre-scraper) |
+| `get_home_depot_products` | Home Depot (US) products with store price and stock, specs, reviews, Q&A, stores and installation cost guides | $1 / 1,000 products, +$2 / 1,000 with details | [home-depot-products](https://apify.com/tacps126/home-depot-products) |
+| `search_china_wholesale` | Alibaba.com and AliExpress search plus Alibaba and 1688 product pages: price tiers, MOQ, supplier, ratings, variants | $2.50 / 1,000 search results, $4 / 1,000 full products | [china-sourcing](https://apify.com/tacps126/china-sourcing) |
 | `get_amazon_products` | Amazon products on 14 marketplaces: price, list price, rating, bought last month, sponsored; optional full details (brand, features, specs, seller) | $1 / 1,000 results, or $2.50 / 1,000 with full details | [amazon-products](https://apify.com/tacps126/amazon-products) |
 | `get_facebook_pages` | Facebook Page details: categories, e-mail, phone, address, websites, social accounts, followers, rating, services | $3 / 1,000 pages | [facebook-pages](https://apify.com/tacps126/facebook-pages) |
 | `get_threads_posts` | Threads profiles, posts and replies: followers, text, media, likes, replies, reposts | $1.50 / 1,000 profiles or posts, $1 / 1,000 replies | [threads-scraper](https://apify.com/tacps126/threads-scraper) |

@@ -740,7 +740,7 @@
     {
       "name": "search_indeed_jobs",
       "title": "Search Indeed jobs",
-      "description": "Search Indeed job listings by keyword and location in 9 countries (us, uk, ca, au, ie, de, fr, nl, sg): title, company, location, salary, job type, benefits, skills, apply link and (with details) the full job description. Runs the Apify Actor tacps126/indeed-jobs on your Apify account (about $0.0015 per job (back to $0.003 on 6 Dec 2026); spend per call is capped at $0.5).",
+      "description": "Search Indeed job listings by keyword and location in 9 countries (us, uk, ca, au, ie, de, fr, nl, sg): title, company, location, salary, job type, benefits, skills, apply link and (with details) the full job description. Runs the Apify Actor tacps126/indeed-jobs on your Apify account (about $0.003 per job; spend per call is capped at $0.5).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4160,6 +4160,368 @@
       },
       "annotations": {
         "title": "Get products from MercadoLibre (Latin America)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_home_depot_products",
+      "title": "Get products, store stock and reviews from Home Depot",
+      "description": "Home Depot (US) products with price, was-price, discount and pickup/delivery stock at any store or ZIP code, plus specifications, warranty, manuals, customer reviews, Q&A, nearby stores and installation cost guides. Useful for US retail price checks, local store stock tracking and contractor sourcing. Runs the Apify Actor tacps126/home-depot-products on your Apify account (about $0.001 per product, plus $0.002 per product with full details; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queries": {
+            "description": "Search words or model numbers as typed on homedepot.com, e.g. [\"cordless drill\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "description": "Home Depot product, category, search or installation service links, or Internet # product IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "departments": {
+            "description": "Department slugs (e.g. [\"power_tools\", \"paint\", \"appliances\"]).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "zip_code": {
+            "description": "5-digit US ZIP code for local store prices and stock.",
+            "type": "string"
+          },
+          "store_ids": {
+            "description": "Specific Home Depot store numbers (e.g. [\"121\"]).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stores_near_zip": {
+            "default": 1,
+            "description": "How many nearest stores to check stock at.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "brands": {
+            "description": "Filter by brand names (e.g. [\"DEWALT\"]).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sort_by": {
+            "default": "best_match",
+            "description": "Order of search results.",
+            "type": "string",
+            "enum": [
+              "best_match",
+              "top_sellers",
+              "price_low",
+              "price_high",
+              "top_rated"
+            ]
+          },
+          "min_price": {
+            "description": "Lowest price to keep, in USD.",
+            "type": "number",
+            "minimum": 0
+          },
+          "max_price": {
+            "description": "Highest price to keep, in USD.",
+            "type": "number",
+            "minimum": 0
+          },
+          "min_rating": {
+            "description": "Lowest star rating to keep, e.g. 4.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "on_sale_only": {
+            "default": false,
+            "description": "Keep only products with a was-price.",
+            "type": "boolean"
+          },
+          "in_stock_only": {
+            "default": false,
+            "description": "Keep only products in stock for pickup or delivery.",
+            "type": "boolean"
+          },
+          "include_details": {
+            "default": false,
+            "description": "Add full product details: specs, highlights, warranty, manuals and all media (extra cost per product).",
+            "type": "boolean"
+          },
+          "max_reviews": {
+            "default": 0,
+            "description": "Customer reviews to include per product (extra cost per review).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3000
+          },
+          "max_questions": {
+            "default": 0,
+            "description": "Customer Q&A to include per product (extra cost per question).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "services": {
+            "description": "Installation services and cost guides to search (e.g. [\"water heater\"] or [\"all\"]).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "list_stores": {
+            "default": false,
+            "description": "Also output Home Depot store locations near zip_code.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 50,
+            "description": "Maximum results to return (default 50, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get products, store stock and reviews from Home Depot",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_china_wholesale",
+      "title": "Search Alibaba, AliExpress and 1688 wholesale products",
+      "description": "Search Alibaba.com and AliExpress by keyword and read Alibaba and 1688 product pages in one schema: price range, quantity-break price tiers, MOQ, unit, sold count, rating, supplier name, country, years on platform, on-time delivery, response time, attributes and variants. Useful for product sourcing, supplier comparison and landed-cost research. Runs the Apify Actor tacps126/china-sourcing on your Apify account (about $0.0025 per search result, or $0.004 per full product; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queries": {
+            "description": "Product keywords in English to search on Alibaba and AliExpress, e.g. [\"led strip light\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sites": {
+            "default": [
+              "alibaba",
+              "aliexpress"
+            ],
+            "description": "Marketplaces to search for queries.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alibaba",
+                "aliexpress"
+              ]
+            }
+          },
+          "product_urls": {
+            "description": "Alibaba product URLs, 1688 offer URLs (detail.1688.com/offer/<id>.html), or bare 1688 offer IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "include_details": {
+            "default": false,
+            "description": "Also read each Alibaba result product page for price tiers, attributes, variants and supplier signals (billed as full product).",
+            "type": "boolean"
+          },
+          "currency": {
+            "default": "USD",
+            "description": "Currency for Alibaba and AliExpress prices (1688 prices are always in CNY).",
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP"
+            ]
+          },
+          "min_price": {
+            "description": "Lowest price to keep.",
+            "type": "number",
+            "minimum": 0
+          },
+          "max_price": {
+            "description": "Highest price to keep.",
+            "type": "number",
+            "minimum": 0
+          },
+          "min_moq": {
+            "description": "Minimum order quantity from.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "max_moq": {
+            "description": "Minimum order quantity up to (e.g. 10 for small test orders).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "min_rating": {
+            "description": "Lowest rating to keep.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "min_orders": {
+            "description": "Minimum orders sold (AliExpress).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "supplier_countries": {
+            "description": "Two-letter supplier country codes (e.g. [\"CN\", \"IN\", \"VN\"]).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_items": {
+            "default": 50,
+            "description": "Maximum results to return (default 50, max 2000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search Alibaba, AliExpress and 1688 wholesale products",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -8706,5 +9068,5 @@
       }
     }
   ],
-  "version": "0.25.0"
+  "version": "0.26.0"
 }

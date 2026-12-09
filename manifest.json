@@ -3,8 +3,8 @@
   "name": "webdata-tools-mcp",
   "display_name": "Web Data Tools",
   "icon": "icon.png",
-  "version": "0.25.0",
-  "description": "Sixty-seven web-data tools for agents: stock analysis and smart money, brand mentions, jobs, hiring signals, news, public tenders, new laws and bills, Indian district notices, grants and funding calls, government updates, weather and disaster alerts, research papers and patents, field trends and idea validation, prediction markets, sports, lottery, podcasts, startup funding, property auctions, local business leads, clinical trials, CVEs, FDA device clearances, US healthcare providers, US import records, reviews, contacts, real estate, Shopify, exhibitors, events.",
+  "version": "0.26.0",
+  "description": "Sixty-nine web-data tools for agents: stock analysis and smart money, brand mentions, jobs, hiring signals, news, public tenders, new laws and bills, Indian district notices, grants and funding calls, government updates, weather and disaster alerts, research papers and patents, field trends and idea validation, prediction markets, sports, lottery, podcasts, startup funding, property auctions, local business leads, clinical trials, CVEs, FDA device clearances, US healthcare providers, US import records, reviews, contacts, real estate, Shopify, Home Depot, wholesale sourcing (Alibaba, 1688, AliExpress), exhibitors, events.",
   "long_description": "Runs ready-made Apify Actors (published by tacps126) on your own Apify account and returns clean JSON. Covers job postings from career pages, remote-job feeds, Wellfound, Dice, Indeed and Naukri, hiring signals, Google News, official government updates (US Federal Register, GOV.UK, European Commission, SEC, RBI, SEBI), public tenders and contract awards (US SAM.gov, EU TED, UK, France, Spain, Germany, Netherlands, Canada, Colombia, Australia, South Africa), research papers, preprints and patents, technology-field landscapes and idea validation, Trustpilot and app-store reviews, YouTube transcripts, new laws and bills, sanctions screening, product recalls, company registers, website contact details, German property listings, Shopify products and store analysis, trade-show exhibitor lists and upcoming events, prediction-market odds (Kalshi, Polymarket, Manifold, PredictIt), sports scores, box scores and betting lines, lottery results, podcasts, startup funding rounds, court and bank property auctions, local businesses by category and city, clinical trials (ClinicalTrials.gov), CVE vulnerabilities (NVD, CISA KEV, EPSS), FDA 510(k) and PMA device clearances, US healthcare providers (NPI Registry) and US import records (importers, suppliers, bills of lading). Two analyst prompts (field-opportunity-analysis, idea-validation) turn the research tools into a model-agnostic innovation analyst. You pay Apify per result (about $1-3 per 1,000); every call has a spend cap.",
   "author": {
     "name": "tacps126",
@@ -176,6 +176,14 @@
     {
       "name": "get_mercadolibre_products",
       "description": "MercadoLibre and Mercado Livre products in 18 Latin American countries (Argentina, Brazil, Mexico, Chile, Colombia and more) from searches or links: price, original price, discount, installments, free shipping, seller, rating, reviews and units sold. With details on: brand, model, condition, stock, seller reputation, specifications and description. Useful for LATAM price checks, competitor and seller research and price monitoring."
+    },
+    {
+      "name": "get_home_depot_products",
+      "description": "Home Depot (US) products with price, was-price, discount and pickup/delivery stock at any store or ZIP code, plus specifications, warranty, manuals, customer reviews, Q&A, nearby stores and installation cost guides. Useful for US retail price checks, local store stock tracking and contractor sourcing."
+    },
+    {
+      "name": "search_china_wholesale",
+      "description": "Search Alibaba.com and AliExpress by keyword and read Alibaba and 1688 product pages in one schema: price range, quantity-break price tiers, MOQ, unit, sold count, rating, supplier name, country, years on platform, on-time delivery, response time, attributes and variants. Useful for product sourcing, supplier comparison and landed-cost research."
     },
     {
       "name": "analyze_shopify_stores",
