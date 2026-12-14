@@ -9066,7 +9066,2572 @@
       "execution": {
         "taskSupport": "forbidden"
       }
+    },
+    {
+      "name": "search_bbb_businesses",
+      "title": "Search BBB business profiles in the US and Canada",
+      "description": "Better Business Bureau profiles by category and city: name, phone, address, BBB rating, accreditation, categories, service areas and profile link. Useful for local lead lists, vendor vetting and reputation checks. Runs the Apify Actor tacps126/bbb-scraper on your Apify account (about $0.001 per business; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search_terms": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Business categories or names to search, e.g. [\"plumber\", \"roofing contractor\"]."
+          },
+          "location": {
+            "default": "Los Angeles, CA",
+            "description": "City and state or province, e.g. \"Austin, TX\" or \"Toronto, ON\".",
+            "type": "string"
+          },
+          "country": {
+            "default": "USA",
+            "description": "Country to search.",
+            "type": "string",
+            "enum": [
+              "USA",
+              "CAN"
+            ]
+          },
+          "accredited_only": {
+            "default": false,
+            "description": "Keep only BBB accredited businesses.",
+            "type": "boolean"
+          },
+          "bbb_ratings": {
+            "description": "Keep only these BBB letter ratings, e.g. [\"A+\", \"A\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "only_with_phone": {
+            "default": false,
+            "description": "Keep only businesses with a phone number.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "search_terms"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search BBB business profiles in the US and Canada",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_github_repos",
+      "title": "Get GitHub trending, search, topic and user repositories",
+      "description": "GitHub repositories from trending, search, a topic, a user or organisation, or a list of repo links: stars, forks, language, topics, licence, last push and optionally the latest release. Useful for developer-tool market research, tech scouting and open-source lead lists. Runs the Apify Actor tacps126/github-scraper on your Apify account (about $0.001 per repository; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "default": "trending",
+            "description": "trending, search (needs query), topic (needs topic), repos (needs repo_urls) or user (needs username).",
+            "type": "string",
+            "enum": [
+              "trending",
+              "search",
+              "topic",
+              "repos",
+              "user"
+            ]
+          },
+          "query": {
+            "description": "Search words for search mode, e.g. \"vector database\".",
+            "type": "string"
+          },
+          "topic": {
+            "description": "GitHub topic for topic mode, e.g. \"llm\".",
+            "type": "string"
+          },
+          "language": {
+            "description": "Programming language filter, e.g. \"rust\".",
+            "type": "string"
+          },
+          "trending_since": {
+            "default": "daily",
+            "description": "Trending window.",
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ]
+          },
+          "repo_urls": {
+            "description": "Repository links or owner/name pairs for repos mode.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "username": {
+            "description": "User or organisation login for user mode.",
+            "type": "string"
+          },
+          "sort_by": {
+            "default": "stars",
+            "description": "Order for search, topic and user modes.",
+            "type": "string",
+            "enum": [
+              "stars",
+              "forks",
+              "updated",
+              "best-match"
+            ]
+          },
+          "min_stars": {
+            "description": "Lowest star count to keep.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "include_latest_release": {
+            "default": false,
+            "description": "Add the latest release of each repository.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get GitHub trending, search, topic and user repositories",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_hacker_news",
+      "title": "Get Hacker News stories, searches and comments",
+      "description": "Hacker News front page, new, best, Ask HN, Show HN and job lists, keyword search over stories or comments, single stories with their comment tree, or a user's submissions: title, link, points, comments, author and time. Useful for launch tracking, brand mentions among developers and tech trend research. Runs the Apify Actor tacps126/hacker-news-scraper on your Apify account (about $0.0002 per item; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "default": "top",
+            "description": "List to read; search needs query, story needs story_ids, user needs username.",
+            "type": "string",
+            "enum": [
+              "top",
+              "new",
+              "best",
+              "ask",
+              "show",
+              "jobs",
+              "search",
+              "story",
+              "user"
+            ]
+          },
+          "query": {
+            "description": "Search words for search mode, e.g. \"postgres\".",
+            "type": "string"
+          },
+          "search_tag": {
+            "default": "story",
+            "description": "What to search in search mode.",
+            "type": "string",
+            "enum": [
+              "story",
+              "comment",
+              "ask_hn",
+              "show_hn",
+              "job",
+              "all"
+            ]
+          },
+          "search_sort": {
+            "default": "relevance",
+            "description": "Order of search results.",
+            "type": "string",
+            "enum": [
+              "relevance",
+              "date"
+            ]
+          },
+          "hours": {
+            "description": "Only search results from the last N hours.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "story_ids": {
+            "description": "Item IDs or news.ycombinator.com/item?id=... links for story mode.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "username": {
+            "description": "Hacker News username for user mode.",
+            "type": "string"
+          },
+          "min_points": {
+            "description": "Lowest points to keep.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "include_comments": {
+            "default": false,
+            "description": "Add top comments to each story.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get Hacker News stories, searches and comments",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_quora_answers",
+      "title": "Get Quora questions, answers, profiles, spaces and topics",
+      "description": "Quora questions with their answers (author, upvotes, views, date), profiles, spaces and topics from Quora links. Useful for audience research, content ideas and finding the questions buyers ask. Runs the Apify Actor tacps126/quora-scraper on your Apify account (about $0.002 per item; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Quora question, profile, space or topic links."
+          },
+          "include_answers": {
+            "default": true,
+            "description": "Add answers to each question.",
+            "type": "boolean"
+          },
+          "max_answers_per_question": {
+            "default": 15,
+            "description": "Answers to read per question.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "min_upvotes": {
+            "description": "Lowest upvotes for an answer to keep.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "posted_after": {
+            "description": "Keep only answers posted on or after this date (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "sort_by": {
+            "default": "relevance",
+            "description": "Order of answers.",
+            "type": "string",
+            "enum": [
+              "relevance",
+              "upvotes",
+              "views",
+              "recent"
+            ]
+          },
+          "max_items": {
+            "default": 50,
+            "description": "Maximum results to return (default 50, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "links"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get Quora questions, answers, profiles, spaces and topics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_substack_posts",
+      "title": "Get Substack newsletter posts, podcasts and comments",
+      "description": "Posts from Substack publications: title, subtitle, date, author, free or paid, reactions, comment count and the full text of free posts, optionally with comments. Useful for newsletter research, media monitoring and content analysis. Runs the Apify Actor tacps126/substack-scraper on your Apify account (about $0.0005 per post; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "publications": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Substack publication links, e.g. [\"https://garymarcus.substack.com\"]."
+          },
+          "keywords": {
+            "description": "Keep only posts that mention these words.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "content_type": {
+            "default": "all",
+            "description": "Kind of post.",
+            "type": "string",
+            "enum": [
+              "all",
+              "newsletter",
+              "podcast",
+              "thread"
+            ]
+          },
+          "only_free": {
+            "default": false,
+            "description": "Keep only free posts.",
+            "type": "boolean"
+          },
+          "include_content": {
+            "default": true,
+            "description": "Add the post text.",
+            "type": "boolean"
+          },
+          "include_comments": {
+            "default": false,
+            "description": "Add comments to each post.",
+            "type": "boolean"
+          },
+          "start_date": {
+            "description": "Oldest post date to keep (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "publications"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get Substack newsletter posts, podcasts and comments",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_patreon_creators",
+      "title": "Find Patreon creators and their public posts",
+      "description": "Patreon creators by search term or link with patron count, tiers, earnings when shown, socials and category, or their posts. Useful for creator outreach, sponsorship research and creator-economy analysis. Runs the Apify Actor tacps126/patreon-scraper on your Apify account (about $0.001 per item; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "default": "creators",
+            "description": "creators (profiles) or posts (needs creator_urls).",
+            "type": "string",
+            "enum": [
+              "creators",
+              "posts"
+            ]
+          },
+          "search_terms": {
+            "description": "Words to find creators, e.g. [\"podcast\", \"indie game\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "creator_urls": {
+            "description": "Patreon creator links.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "min_patrons": {
+            "description": "Lowest patron count to keep.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "only_public_posts": {
+            "default": false,
+            "description": "Posts mode: keep only posts open to everyone.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find Patreon creators and their public posts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_twitch_streams",
+      "title": "Get Twitch live streams, channels and games",
+      "description": "Twitch live streams with viewers and game, channel profiles with followers, socials and recent videos, or the top games. Useful for influencer discovery, sponsorship targeting and gaming market research. Runs the Apify Actor tacps126/twitch-scraper on your Apify account (about $0.0015 per item; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "default": "streams",
+            "description": "streams (live now), channels or games.",
+            "type": "string",
+            "enum": [
+              "streams",
+              "channels",
+              "games"
+            ]
+          },
+          "channels": {
+            "description": "Channel usernames for channels mode, e.g. [\"shroud\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "description": "Search words or a game name, e.g. \"valorant\".",
+            "type": "string"
+          },
+          "min_followers": {
+            "description": "Lowest follower count to keep.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "max_followers": {
+            "description": "Highest follower count to keep (for smaller creators).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "include_videos": {
+            "default": true,
+            "description": "Add recent videos per channel.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get Twitch live streams, channels and games",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_kick_channels",
+      "title": "Get Kick channels, live streams, videos, clips and categories",
+      "description": "Kick channel details (followers, verified, socials, live status), live streams with viewers, past videos, clips and categories. Useful for streamer discovery and sponsorship research beyond Twitch. Runs the Apify Actor tacps126/kick-scraper on your Apify account (about $0.0015 per item; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "default": "channel_details",
+            "description": "What to read.",
+            "type": "string",
+            "enum": [
+              "channel_details",
+              "live_streams",
+              "videos",
+              "clips",
+              "categories"
+            ]
+          },
+          "channels": {
+            "description": "Kick channel names, e.g. [\"xqc\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "description": "Category slug for live streams, e.g. \"just-chatting\".",
+            "type": "string"
+          },
+          "min_viewers": {
+            "default": 0,
+            "description": "Lowest viewer count for live streams.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get Kick channels, live streams, videos, clips and categories",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_bilibili_videos",
+      "title": "Get Bilibili popular, ranking, search, video and user data",
+      "description": "Bilibili (China) popular and ranked videos, keyword search, single videos and user pages: views, likes, coins, favourites, danmaku, comments and uploader. Useful for China social listening and creator research. Runs the Apify Actor tacps126/bilibili-scraper on your Apify account (about $0.001 per item; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "default": "popular",
+            "description": "What to read; search needs search_terms, videos and users need links.",
+            "type": "string",
+            "enum": [
+              "popular",
+              "ranking",
+              "search",
+              "videos",
+              "users"
+            ]
+          },
+          "search_terms": {
+            "description": "Search words (Chinese or English).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "description": "Bilibili video or user links.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sort_by": {
+            "default": "totalrank",
+            "description": "Search order: relevance, views, newest, danmaku or favourites.",
+            "type": "string",
+            "enum": [
+              "totalrank",
+              "click",
+              "pubdate",
+              "dm",
+              "stow"
+            ]
+          },
+          "get_comments": {
+            "default": false,
+            "description": "Add top comments per video.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get Bilibili popular, ranking, search, video and user data",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_tabelog_restaurants",
+      "title": "Search Tabelog restaurants in Japan",
+      "description": "Tabelog restaurants by keyword and area with rating, review count, genre, price band, address, station, hours and optionally reviews. Useful for Japan food and travel research and restaurant market analysis. Runs the Apify Actor tacps126/tabelog-scraper on your Apify account (about $0.0015 per restaurant; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "default": "ramen",
+            "description": "Food or restaurant keyword, e.g. \"sushi\".",
+            "type": "string"
+          },
+          "area": {
+            "default": "tokyo",
+            "description": "Prefecture or area slug, e.g. tokyo, osaka, kyoto, or all.",
+            "type": "string"
+          },
+          "links": {
+            "description": "Tabelog restaurant or search links instead of keyword search.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sort_by": {
+            "default": "trend",
+            "description": "trend (popular), rt (rating) or rv (review count).",
+            "type": "string",
+            "enum": [
+              "trend",
+              "rt",
+              "rv"
+            ]
+          },
+          "min_rating": {
+            "description": "Lowest Tabelog rating to keep, e.g. 3.5.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "include_reviews": {
+            "default": false,
+            "description": "Add recent reviews per restaurant.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 10,
+            "description": "Maximum results to return (default 10, max 500). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search Tabelog restaurants in Japan",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_vinted",
+      "title": "Search Vinted second-hand listings",
+      "description": "Vinted listings by keyword or search link in the UK, US, France, Germany, Italy, Spain, Netherlands or Poland: price, brand, size, condition, photos, seller and likes. Useful for resale pricing and second-hand market research. Runs the Apify Actor tacps126/vinted-scraper on your Apify account (about $0.0015 per listing; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "description": "Search words, e.g. [\"nike air max\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "description": "Vinted search or catalogue links.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "country": {
+            "default": "co.uk",
+            "description": "Vinted site by domain ending.",
+            "type": "string",
+            "enum": [
+              "co.uk",
+              "com",
+              "fr",
+              "de",
+              "it",
+              "es",
+              "nl",
+              "pl"
+            ]
+          },
+          "sort_by": {
+            "default": "newest_first",
+            "description": "Order of results.",
+            "type": "string",
+            "enum": [
+              "newest_first",
+              "relevance",
+              "price_low_to_high",
+              "price_high_to_low"
+            ]
+          },
+          "min_price": {
+            "description": "Lowest price to keep.",
+            "type": "number",
+            "minimum": 0
+          },
+          "max_price": {
+            "description": "Highest price to keep.",
+            "type": "number",
+            "minimum": 0
+          },
+          "max_items": {
+            "default": 30,
+            "description": "Maximum results to return (default 30, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search Vinted second-hand listings",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_indiamart_suppliers",
+      "title": "Search IndiaMART products and suppliers",
+      "description": "IndiaMART products by keyword with price, unit, MOQ and the supplier: company, city, GST, TrustSEAL, rating and years in business; optionally the full supplier profile. Useful for sourcing from India and supplier lead lists. Runs the Apify Actor tacps126/indiamart-scraper on your Apify account (about $0.001 per product, plus $0.006 per supplier profile; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queries": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Product keywords, e.g. [\"led lights\", \"cotton t-shirts\"]."
+          },
+          "market": {
+            "default": "export",
+            "description": "export (export search) or india (domestic search, filterable by city).",
+            "type": "string",
+            "enum": [
+              "export",
+              "india"
+            ]
+          },
+          "cities": {
+            "description": "Indian cities for india market, e.g. [\"Delhi\", \"Surat\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "business_type": {
+            "default": "",
+            "description": "Supplier type (\"\" for all).",
+            "type": "string",
+            "enum": [
+              "",
+              "manufacturer",
+              "wholesaler",
+              "retailer"
+            ]
+          },
+          "only_verified": {
+            "default": false,
+            "description": "Keep only verified suppliers.",
+            "type": "boolean"
+          },
+          "only_gst_verified": {
+            "default": false,
+            "description": "Keep only GST-verified suppliers.",
+            "type": "boolean"
+          },
+          "min_rating": {
+            "description": "Lowest supplier rating to keep.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "include_supplier_details": {
+            "default": false,
+            "description": "Add each supplier's profile (extra cost per supplier).",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 25,
+            "description": "Maximum results to return (default 25, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search IndiaMART products and suppliers",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "check_map_and_stock",
+      "title": "Check D2C store prices against MAP and find stock-outs",
+      "description": "Reads online stores' catalogues and flags products priced below your minimum advertised price (MAP), discounted too deep or out of stock, per product or variant. Useful for brands policing resellers and for competitor stock tracking. Runs the Apify Actor tacps126/map-stock-monitor on your Apify account (about $0.0005 per product; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "stores": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Store links, e.g. [\"https://www.allbirds.com/\"]."
+          },
+          "min_allowed_price": {
+            "description": "One MAP for every product; lower prices are flagged.",
+            "type": "number",
+            "minimum": 0
+          },
+          "map_prices": {
+            "description": "Per-product MAP rules \"SKU or name part, price\", e.g. [\"Wool Runner, 110\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_discount_percent": {
+            "description": "Flag discounts deeper than this percent.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "include_variants": {
+            "default": false,
+            "description": "One row per variant (size, colour) instead of per product.",
+            "type": "boolean"
+          },
+          "only_out_of_stock": {
+            "default": false,
+            "description": "Keep only out-of-stock products.",
+            "type": "boolean"
+          },
+          "only_map_violations": {
+            "default": false,
+            "description": "Keep only products below MAP.",
+            "type": "boolean"
+          },
+          "brands": {
+            "description": "Keep only these brands (vendors).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_items": {
+            "default": 100,
+            "description": "Maximum results to return (default 100, max 5000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "stores"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check D2C store prices against MAP and find stock-outs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "find_code_violations",
+      "title": "Find open building and housing code violations in US cities",
+      "description": "Open code-enforcement cases from US city open-data portals (Chicago, New York, Austin, Seattle, New Orleans, Cincinnati and more): address, violation, trade, status, days open, fine and urgency score. Useful for contractor leads (roofing, plumbing, electrical), property investors and compliance research. Runs the Apify Actor tacps126/code-violations-radar on your Apify account (about $0.0015 per violation; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cities": {
+            "default": [
+              "chicago",
+              "nyc"
+            ],
+            "description": "City keys, e.g. chicago, chicago-hearings, nyc, nyc-dob, austin, seattle, new-orleans, cincinnati.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "only_open": {
+            "default": true,
+            "description": "Keep only open cases.",
+            "type": "boolean"
+          },
+          "keywords": {
+            "description": "Words in the violation text, e.g. [\"roof\", \"mold\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trades": {
+            "description": "Contractor trades, e.g. [\"Roofing\", \"Electrical\", \"Plumbing / HVAC\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_items": {
+            "default": 100,
+            "description": "Maximum results to return (default 100, max 5000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find open building and housing code violations in US cities",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "check_trust_centers",
+      "title": "Check vendor trust centers: certifications and subprocessors",
+      "description": "Reads a vendor's trust or security center: frameworks (SOC 2, ISO 27001, HIPAA, GDPR...), subprocessors, security contact and hosting stack. Useful for vendor risk reviews, security questionnaires and sales intelligence. Runs the Apify Actor tacps126/trust-center-monitor on your Apify account (about $0.002 per vendor; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vendors": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Vendor websites or trust center links, e.g. [\"https://trust.drata.com/\", \"notion.so\"]."
+          },
+          "required_frameworks": {
+            "description": "Keep only vendors that list all of these, e.g. [\"SOC 2\", \"ISO 27001\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "include_subprocessors": {
+            "default": true,
+            "description": "Add the subprocessor list.",
+            "type": "boolean"
+          },
+          "include_faqs": {
+            "default": false,
+            "description": "Add security FAQ answers.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 50,
+            "description": "Maximum results to return (default 50, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "vendors"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check vendor trust centers: certifications and subprocessors",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "track_saas_pricing",
+      "title": "Read SaaS pricing pages and changelogs",
+      "description": "Plans, prices, billing periods and feature limits from SaaS pricing pages, and dated entries from product changelogs. Useful for competitor pricing tracking and product intelligence. Runs the Apify Actor tacps126/saas-pricing-changelog on your Apify account (about $0.0015 per row; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pages": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Pricing or changelog page links, e.g. [\"https://linear.app/pricing\"]."
+          },
+          "mode": {
+            "default": "auto",
+            "description": "Read as pricing, changelog, or detect per page.",
+            "type": "string",
+            "enum": [
+              "auto",
+              "pricing",
+              "changelog"
+            ]
+          },
+          "max_items": {
+            "default": 50,
+            "description": "Maximum results to return (default 50, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "pages"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read SaaS pricing pages and changelogs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "find_podcast_sponsors",
+      "title": "Find who sponsors podcasts and newsletters",
+      "description": "Sponsor reads from podcast and newsletter episodes: brand, offer, promo code, landing domain and episode, from feeds, Apple Podcasts links or a podcast topic search. Useful for ad sales prospecting, competitor sponsorship tracking and media planning. Runs the Apify Actor tacps126/sponsor-intelligence on your Apify account (about $0.001 per sponsor mention; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feeds": {
+            "description": "Podcast RSS feeds, newsletter feeds or Apple Podcasts show links.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "podcast_search": {
+            "description": "Podcast names or topics to find shows, e.g. [\"startup\", \"true crime\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_shows_per_search": {
+            "default": 5,
+            "description": "Top shows to scan per search term.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "sponsor_keywords": {
+            "description": "Keep only sponsors matching these words, e.g. [\"VPN\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_episodes_per_feed": {
+            "default": 15,
+            "description": "Recent episodes to scan per show.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "max_items": {
+            "default": 100,
+            "description": "Maximum results to return (default 100, max 2000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find who sponsors podcasts and newsletters",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_competitor_ads",
+      "title": "Get competitor ads from Google, Meta, LinkedIn, TikTok and Pinterest",
+      "description": "One feed of a brand's ads across Google Ads Transparency, the Meta Ad Library, LinkedIn, TikTok and Pinterest: creative text, media, landing page, dates, platforms and where it ran. Useful for competitor ad research and creative swipe files. Runs the Apify Actor tacps126/competitor-ads on your Apify account (about $0.0004-$0.0005 per ad, details extra; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "advertisers": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Domains, brand names, Google advertiser IDs, Facebook Page links or LinkedIn company links, e.g. [\"nike.com\"]."
+          },
+          "keywords": {
+            "description": "Ad text keywords to search instead of or besides advertisers.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "default": [
+              "google",
+              "meta",
+              "linkedin"
+            ],
+            "description": "Ad libraries to read.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "google",
+                "meta",
+                "linkedin",
+                "tiktok",
+                "pinterest"
+              ]
+            }
+          },
+          "country": {
+            "default": "US",
+            "description": "Two-letter country code where the ads ran, or ALL.",
+            "type": "string"
+          },
+          "active_status": {
+            "default": "active",
+            "description": "Only running ads, or all.",
+            "type": "string",
+            "enum": [
+              "active",
+              "all"
+            ]
+          },
+          "date_from": {
+            "description": "Ads shown on or after (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "media_type": {
+            "default": "all",
+            "description": "Creative type.",
+            "type": "string",
+            "enum": [
+              "all",
+              "image",
+              "video",
+              "text"
+            ]
+          },
+          "max_ads_per_advertiser": {
+            "default": 50,
+            "description": "Ads per advertiser per source.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "max_items": {
+            "default": 200,
+            "description": "Maximum results to return (default 200, max 5000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "advertisers"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get competitor ads from Google, Meta, LinkedIn, TikTok and Pinterest",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "compare_broadband_providers",
+      "title": "Compare internet providers and plans by postal code",
+      "description": "Internet providers serving a postal code with technology, speeds, plan prices and ratings, in the US, India, UK, Canada, Australia, Germany, Singapore and the UAE. Useful for moving and relocation tools, telecom market research and ISP lead lists. Runs the Apify Actor tacps126/broadband-isp-comparator on your Apify account (about $0.001 per row; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "default": "US",
+            "description": "Country.",
+            "type": "string",
+            "enum": [
+              "US",
+              "IN",
+              "GB",
+              "CA",
+              "AU",
+              "DE",
+              "SG",
+              "AE"
+            ]
+          },
+          "postal_codes": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Postal codes, e.g. US ZIP [\"94107\"] or India pincode [\"560001\"]."
+          },
+          "city": {
+            "description": "City, where a country lists plans by city.",
+            "type": "string"
+          },
+          "connection_types": {
+            "description": "Technologies, e.g. [\"Fiber\", \"5G Home\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "customer_types": {
+            "default": [
+              "residential",
+              "business"
+            ],
+            "description": "Plan types.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "residential",
+                "business",
+                "mobile"
+              ]
+            }
+          },
+          "min_download_mbps": {
+            "description": "Lowest download speed to keep.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "max_monthly_price": {
+            "description": "Highest monthly price to keep (local currency).",
+            "type": "number",
+            "minimum": 0
+          },
+          "max_items": {
+            "default": 100,
+            "description": "Maximum results to return (default 100, max 2000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "postal_codes"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare internet providers and plans by postal code",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_india_telecom_tariffs",
+      "title": "Get Indian mobile and broadband plans by circle and operator",
+      "description": "Every published Indian mobile and broadband tariff (Airtel, Jio, Vi, BSNL, MTNL, fibre ISPs) by telecom circle: price, validity, data, calls, SMS and OTT benefits. Useful for plan comparison, telecom pricing research and app content. Runs the Apify Actor tacps126/india-telecom-tariffs on your Apify account (about $0.001 per plan; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "circles": {
+            "default": [
+              "Karnataka"
+            ],
+            "description": "Telecom circles, e.g. [\"Karnataka\", \"Delhi\", \"Mumbai\"], or [\"all\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "service_types": {
+            "default": [
+              "mobile"
+            ],
+            "description": "Mobile or broadband plans.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "mobile",
+                "broadband"
+              ]
+            }
+          },
+          "operators": {
+            "default": [
+              "Airtel",
+              "Jio",
+              "Vi"
+            ],
+            "description": "Operators, e.g. Airtel, Jio, Vi, BSNL, ACT Fibernet.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "billing_types": {
+            "default": [
+              "prepaid"
+            ],
+            "description": "Prepaid or postpaid.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "prepaid",
+                "postpaid"
+              ]
+            }
+          },
+          "min_price": {
+            "description": "Lowest price in INR.",
+            "type": "number",
+            "minimum": 0
+          },
+          "max_price": {
+            "description": "Highest price in INR.",
+            "type": "number",
+            "minimum": 0
+          },
+          "min_validity_days": {
+            "description": "Shortest validity to keep.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "only_with_ott": {
+            "default": false,
+            "description": "Keep only plans with streaming (OTT) benefits.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 300,
+            "description": "Maximum results to return (default 300, max 5000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get Indian mobile and broadband plans by circle and operator",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
     }
   ],
-  "version": "0.26.0"
+  "version": "0.27.0"
 }

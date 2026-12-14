@@ -8,14 +8,14 @@
 [![Smithery](https://img.shields.io/badge/Smithery-tacps126%2Fwebdata--tools--mcp-ff5601)](https://smithery.ai/servers/tacps126/webdata-tools-mcp)
 [![webdata-tools-mcp MCP server](https://glama.ai/mcp/servers/tacps126/webdata-tools-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tacps126/webdata-tools-mcp)
 
-An [MCP](https://modelcontextprotocol.io) server that gives AI agents sixty-nine web-data tools: stock
+An [MCP](https://modelcontextprotocol.io) server that gives AI agents eighty-nine web-data tools: stock
 analysis (verdicts, technicals, rules, watchlist alerts), smart money (13F funds, insiders, Congress trades, options,
 futures positioning), brand mentions, job
 postings (company career sites, remote jobs, startups on Wellfound, US tech jobs on Dice, Indeed,
 Naukri), hiring signals, Google News, official government updates (US, UK, EU, India), public tenders and contract awards (US, EU, UK, France, Spain, Canada, Australia and more), official weather and disaster warnings (US, Europe, India, Brazil, worldwide), public funding calls (US Grants.gov, EU Horizon Europe and more, UKRI, Australia), notices from all 748 Indian district websites, new laws and bills (EU, UK, US, Australia, Canada), sanctions screening, product recalls, company registers (Europe and US states), research papers and patents, field trends and idea validation, Trustpilot and app-store reviews,
 YouTube transcripts, website contacts, German and Austrian property listings, Shopify products and
 store analysis, Amazon products, Facebook Page details, Instagram, Threads and Pinterest posts, App Store and Google Play apps, any website or web search as Markdown, US homes for rent or sale, Google Hotels prices, trade-show exhibitor lists and upcoming events, prediction-market odds,
-sports scores, box scores and betting lines, lottery results, podcasts with owner contacts, new startup funding rounds, court, bank and government property auctions scored against similar lots, local businesses by category and city with their contacts, clinical trials, CVE vulnerabilities, FDA device clearances, US healthcare providers, and US import records with suppliers and lookalike importers. Two ready-made prompts turn the research
+sports scores, box scores and betting lines, lottery results, podcasts with owner contacts, new startup funding rounds, court, bank and government property auctions scored against similar lots, local businesses by category and city with their contacts, clinical trials, CVE vulnerabilities, FDA device clearances, US healthcare providers, US import records with suppliers and lookalike importers, BBB business profiles, GitHub repositories, Hacker News, Quora answers, Substack posts, Patreon creators, Twitch, Kick and Bilibili, Tabelog restaurants, Vinted listings, IndiaMART suppliers, MAP and stock-out checks on online stores, US city code violations, vendor trust centers, SaaS pricing pages and changelogs, podcast sponsors, competitor ads across five ad libraries, broadband providers by postal code and Indian telecom tariffs. Two ready-made prompts turn the research
 tools into an innovation analyst that works the same with any model.
 
 Each tool runs a ready-made [Apify](https://apify.com/tacps126) Actor and returns clean JSON. You
@@ -95,6 +95,26 @@ anywhere except Apify.
 | `search_fda_device_clearances` | FDA 510(k) clearances and PMA approvals: applicant, contact, device, product code, class, review days | $4 / 1,000 decisions | [fda-device-clearances](https://apify.com/tacps126/fda-device-clearances) |
 | `search_healthcare_providers` | US doctors, dentists and clinics from the NPI Registry by specialty, state, city or ZIP; new practices | $3 / 1,000 providers | [npi-providers](https://apify.com/tacps126/npi-providers) |
 | `search_import_records` | US customs import records for an importer or overseas supplier: shipment trend, suppliers or US customers, HS codes, bills of lading, lookalike importers | $4 / 1,000 profiles, $1 / 1,000 suppliers | [us-import-records](https://apify.com/tacps126/us-import-records) |
+| `search_bbb_businesses` | BBB business profiles by category and city (US, Canada): phone, address, rating, accreditation | $1 / 1,000 businesses | [bbb-scraper](https://apify.com/tacps126/bbb-scraper) |
+| `get_github_repos` | GitHub trending, search, topic, user or listed repositories: stars, forks, language, topics, latest release | $1 / 1,000 repos | [github-scraper](https://apify.com/tacps126/github-scraper) |
+| `search_hacker_news` | Hacker News lists, search, stories with comments and user submissions | $0.20 / 1,000 items | [hacker-news-scraper](https://apify.com/tacps126/hacker-news-scraper) |
+| `get_quora_answers` | Quora questions with answers (upvotes, views, author), profiles, spaces and topics | $2 / 1,000 items | [quora-scraper](https://apify.com/tacps126/quora-scraper) |
+| `get_substack_posts` | Substack posts with text, reactions, free or paid, and comments | $0.50 / 1,000 posts | [substack-scraper](https://apify.com/tacps126/substack-scraper) |
+| `search_patreon_creators` | Patreon creators with patrons, tiers and socials, or their posts | $1 / 1,000 items | [patreon-scraper](https://apify.com/tacps126/patreon-scraper) |
+| `get_twitch_streams` | Twitch live streams, channels with followers and videos, top games | $1.50 / 1,000 items | [twitch-scraper](https://apify.com/tacps126/twitch-scraper) |
+| `get_kick_channels` | Kick channels, live streams, videos, clips and categories | $1.50 / 1,000 items | [kick-scraper](https://apify.com/tacps126/kick-scraper) |
+| `get_bilibili_videos` | Bilibili popular, ranked and searched videos, video and user pages, comments | $1 / 1,000 items | [bilibili-scraper](https://apify.com/tacps126/bilibili-scraper) |
+| `search_tabelog_restaurants` | Tabelog restaurants in Japan: rating, reviews, genre, price band, station, hours | $1.50 / 1,000 restaurants | [tabelog-scraper](https://apify.com/tacps126/tabelog-scraper) |
+| `search_vinted` | Vinted second-hand listings in 8 countries: price, brand, size, condition, seller | $1.50 / 1,000 listings | [vinted-scraper](https://apify.com/tacps126/vinted-scraper) |
+| `search_indiamart_suppliers` | IndiaMART products with price and MOQ, and the supplier's GST, TrustSEAL, rating and profile | $1 / 1,000 products | [indiamart-scraper](https://apify.com/tacps126/indiamart-scraper) |
+| `check_map_and_stock` | Online store products below your MAP, discounted too deep or out of stock | $0.50 / 1,000 products | [map-stock-monitor](https://apify.com/tacps126/map-stock-monitor) |
+| `find_code_violations` | Open code-enforcement cases in US cities: address, trade, days open, fine, urgency | $1.50 / 1,000 violations | [code-violations-radar](https://apify.com/tacps126/code-violations-radar) |
+| `check_trust_centers` | Vendor trust centers: SOC 2, ISO 27001 and other frameworks, subprocessors, security contact | $2 / 1,000 vendors | [trust-center-monitor](https://apify.com/tacps126/trust-center-monitor) |
+| `track_saas_pricing` | SaaS plans, prices and limits from pricing pages; dated changelog entries | $1.50 / 1,000 rows | [saas-pricing-changelog](https://apify.com/tacps126/saas-pricing-changelog) |
+| `find_podcast_sponsors` | Sponsors read on podcasts and newsletters: brand, offer, promo code, episode | $1 / 1,000 mentions | [sponsor-intelligence](https://apify.com/tacps126/sponsor-intelligence) |
+| `get_competitor_ads` | One feed of a brand's ads from Google, Meta, LinkedIn, TikTok and Pinterest ad libraries | $0.40-0.50 / 1,000 ads | [competitor-ads](https://apify.com/tacps126/competitor-ads) |
+| `compare_broadband_providers` | Internet providers, technologies, speeds and plan prices by postal code in 8 countries | $1 / 1,000 rows | [broadband-isp-comparator](https://apify.com/tacps126/broadband-isp-comparator) |
+| `get_india_telecom_tariffs` | Indian mobile and broadband plans by circle and operator: price, validity, data, OTT | $1 / 1,000 plans | [india-telecom-tariffs](https://apify.com/tacps126/india-telecom-tariffs) |
 
 Every tool also takes an optional `extra_input` object for any other field the Actor documents.
 Every result comes back as text and as structured content (`tool`, `count`, `shown`, `truncated`,

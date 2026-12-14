@@ -3,8 +3,8 @@
   "name": "webdata-tools-mcp",
   "display_name": "Web Data Tools",
   "icon": "icon.png",
-  "version": "0.26.0",
-  "description": "Sixty-nine web-data tools for agents: stock analysis and smart money, brand mentions, jobs, hiring signals, news, public tenders, new laws and bills, Indian district notices, grants and funding calls, government updates, weather and disaster alerts, research papers and patents, field trends and idea validation, prediction markets, sports, lottery, podcasts, startup funding, property auctions, local business leads, clinical trials, CVEs, FDA device clearances, US healthcare providers, US import records, reviews, contacts, real estate, Shopify, Home Depot, wholesale sourcing (Alibaba, 1688, AliExpress), exhibitors, events.",
+  "version": "0.27.0",
+  "description": "Eighty-nine web-data tools for agents: stock analysis and smart money, brand mentions, jobs, hiring signals, news, public tenders, new laws and bills, Indian district notices, grants and funding calls, government updates, weather and disaster alerts, research papers and patents, field trends and idea validation, prediction markets, sports, lottery, podcasts, startup funding, property auctions, local business leads, clinical trials, CVEs, FDA device clearances, US healthcare providers, US import records, reviews, contacts, real estate, Shopify, Home Depot, wholesale sourcing (Alibaba, 1688, AliExpress, IndiaMART), exhibitors, events, BBB, GitHub, Hacker News, Quora, Substack, Twitch, Kick, Bilibili, Vinted, Tabelog, competitor ads, podcast sponsors, trust centers, SaaS pricing, code violations, broadband and Indian telecom plans.",
   "long_description": "Runs ready-made Apify Actors (published by tacps126) on your own Apify account and returns clean JSON. Covers job postings from career pages, remote-job feeds, Wellfound, Dice, Indeed and Naukri, hiring signals, Google News, official government updates (US Federal Register, GOV.UK, European Commission, SEC, RBI, SEBI), public tenders and contract awards (US SAM.gov, EU TED, UK, France, Spain, Germany, Netherlands, Canada, Colombia, Australia, South Africa), research papers, preprints and patents, technology-field landscapes and idea validation, Trustpilot and app-store reviews, YouTube transcripts, new laws and bills, sanctions screening, product recalls, company registers, website contact details, German property listings, Shopify products and store analysis, trade-show exhibitor lists and upcoming events, prediction-market odds (Kalshi, Polymarket, Manifold, PredictIt), sports scores, box scores and betting lines, lottery results, podcasts, startup funding rounds, court and bank property auctions, local businesses by category and city, clinical trials (ClinicalTrials.gov), CVE vulnerabilities (NVD, CISA KEV, EPSS), FDA 510(k) and PMA device clearances, US healthcare providers (NPI Registry) and US import records (importers, suppliers, bills of lading). Two analyst prompts (field-opportunity-analysis, idea-validation) turn the research tools into a model-agnostic innovation analyst. You pay Apify per result (about $1-3 per 1,000); every call has a spend cap.",
   "author": {
     "name": "tacps126",
@@ -320,6 +320,86 @@
     {
       "name": "monitor_brand",
       "description": "Mentions of a brand from news, X, Threads, Bluesky, YouTube, Instagram, TikTok, Trustpilot and app reviews in one shape, with sentiment and engagement, plus a digest (counts per source, sentiment split, top and negative mentions). Only new mentions on repeat runs."
+    },
+    {
+      "name": "search_bbb_businesses",
+      "description": "Better Business Bureau profiles by category and city: name, phone, address, BBB rating, accreditation, categories, service areas and profile link. Useful for local lead lists, vendor vetting and reputation checks."
+    },
+    {
+      "name": "get_github_repos",
+      "description": "GitHub repositories from trending, search, a topic, a user or organisation, or a list of repo links: stars, forks, language, topics, licence, last push and optionally the latest release. Useful for developer-tool market research, tech scouting and open-source lead lists."
+    },
+    {
+      "name": "search_hacker_news",
+      "description": "Hacker News front page, new, best, Ask HN, Show HN and job lists, keyword search over stories or comments, single stories with their comment tree, or a user's submissions: title, link, points, comments, author and time. Useful for launch tracking, brand mentions among developers and tech trend research."
+    },
+    {
+      "name": "get_quora_answers",
+      "description": "Quora questions with their answers (author, upvotes, views, date), profiles, spaces and topics from Quora links. Useful for audience research, content ideas and finding the questions buyers ask."
+    },
+    {
+      "name": "get_substack_posts",
+      "description": "Posts from Substack publications: title, subtitle, date, author, free or paid, reactions, comment count and the full text of free posts, optionally with comments. Useful for newsletter research, media monitoring and content analysis."
+    },
+    {
+      "name": "search_patreon_creators",
+      "description": "Patreon creators by search term or link with patron count, tiers, earnings when shown, socials and category, or their posts. Useful for creator outreach, sponsorship research and creator-economy analysis."
+    },
+    {
+      "name": "get_twitch_streams",
+      "description": "Twitch live streams with viewers and game, channel profiles with followers, socials and recent videos, or the top games. Useful for influencer discovery, sponsorship targeting and gaming market research."
+    },
+    {
+      "name": "get_kick_channels",
+      "description": "Kick channel details (followers, verified, socials, live status), live streams with viewers, past videos, clips and categories. Useful for streamer discovery and sponsorship research beyond Twitch."
+    },
+    {
+      "name": "get_bilibili_videos",
+      "description": "Bilibili (China) popular and ranked videos, keyword search, single videos and user pages: views, likes, coins, favourites, danmaku, comments and uploader. Useful for China social listening and creator research."
+    },
+    {
+      "name": "search_tabelog_restaurants",
+      "description": "Tabelog restaurants by keyword and area with rating, review count, genre, price band, address, station, hours and optionally reviews. Useful for Japan food and travel research and restaurant market analysis."
+    },
+    {
+      "name": "search_vinted",
+      "description": "Vinted listings by keyword or search link in the UK, US, France, Germany, Italy, Spain, Netherlands or Poland: price, brand, size, condition, photos, seller and likes. Useful for resale pricing and second-hand market research."
+    },
+    {
+      "name": "search_indiamart_suppliers",
+      "description": "IndiaMART products by keyword with price, unit, MOQ and the supplier: company, city, GST, TrustSEAL, rating and years in business; optionally the full supplier profile. Useful for sourcing from India and supplier lead lists."
+    },
+    {
+      "name": "check_map_and_stock",
+      "description": "Reads online stores' catalogues and flags products priced below your minimum advertised price (MAP), discounted too deep or out of stock, per product or variant. Useful for brands policing resellers and for competitor stock tracking."
+    },
+    {
+      "name": "find_code_violations",
+      "description": "Open code-enforcement cases from US city open-data portals (Chicago, New York, Austin, Seattle, New Orleans, Cincinnati and more): address, violation, trade, status, days open, fine and urgency score. Useful for contractor leads (roofing, plumbing, electrical), property investors and compliance research."
+    },
+    {
+      "name": "check_trust_centers",
+      "description": "Reads a vendor's trust or security center: frameworks (SOC 2, ISO 27001, HIPAA, GDPR...), subprocessors, security contact and hosting stack. Useful for vendor risk reviews, security questionnaires and sales intelligence."
+    },
+    {
+      "name": "track_saas_pricing",
+      "description": "Plans, prices, billing periods and feature limits from SaaS pricing pages, and dated entries from product changelogs. Useful for competitor pricing tracking and product intelligence."
+    },
+    {
+      "name": "find_podcast_sponsors",
+      "description": "Sponsor reads from podcast and newsletter episodes: brand, offer, promo code, landing domain and episode, from feeds, Apple Podcasts links or a podcast topic search. Useful for ad sales prospecting, competitor sponsorship tracking and media planning."
+    },
+    {
+      "name": "get_competitor_ads",
+      "description": "One feed of a brand's ads across Google Ads Transparency, the Meta Ad Library, LinkedIn, TikTok and Pinterest: creative text, media, landing page, dates, platforms and where it ran. Useful for competitor ad research and creative swipe files."
+    },
+    {
+      "name": "compare_broadband_providers",
+      "description": "Internet providers serving a postal code with technology, speeds, plan prices and ratings, in the US, India, UK, Canada, Australia, Germany, Singapore and the UAE. Useful for moving and relocation tools, telecom market research and ISP lead lists."
+    },
+    {
+      "name": "get_india_telecom_tariffs",
+      "description": "Every published Indian mobile and broadband tariff (Airtel, Jio, Vi, BSNL, MTNL, fibre ISPs) by telecom circle: price, validity, data, calls, SMS and OTT benefits. Useful for plan comparison, telecom pricing research and app content."
     }
   ],
   "prompts": [
