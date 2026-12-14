@@ -2137,7 +2137,7 @@ export const TOOLS = [
       mode: z.enum(['trending', 'search', 'topic', 'repos', 'user']).default('trending').describe('trending, search (needs query), topic (needs topic), repos (needs repo_urls) or user (needs username).'),
       query: z.string().optional().describe('Search words for search mode, e.g. "vector database".'),
       topic: z.string().optional().describe('GitHub topic for topic mode, e.g. "llm".'),
-      language: z.string().optional().describe('Programming language filter, e.g. "rust".'),
+      language: z.string().optional().describe('Programming language filter, e.g. "python".'),
       trending_since: z.enum(['daily', 'weekly', 'monthly']).default('daily').describe('Trending window.'),
       repo_urls: z.array(z.string()).optional().describe('Repository links or owner/name pairs for repos mode.'),
       username: z.string().optional().describe('User or organisation login for user mode.'),

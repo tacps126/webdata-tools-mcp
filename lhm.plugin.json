@@ -9219,7 +9219,7 @@
             "type": "string"
           },
           "language": {
-            "description": "Programming language filter, e.g. \"rust\".",
+            "description": "Programming language filter, e.g. \"python\".",
             "type": "string"
           },
           "trending_since": {

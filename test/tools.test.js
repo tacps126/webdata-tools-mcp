@@ -43,7 +43,7 @@ const SAMPLE = {
   get_home_depot_products: { queries: ['cordless drill'], zip_code: '30339', max_items: 10 },
   search_china_wholesale: { queries: ['led strip light'], sites: ['alibaba', 'aliexpress'], max_items: 10 },
   search_bbb_businesses: { search_terms: ['plumber'], location: 'Austin, TX', max_items: 10 },
-  get_github_repos: { mode: 'trending', language: 'rust', max_items: 10 },
+  get_github_repos: { mode: 'trending', language: 'python', max_items: 10 },
   search_hacker_news: { mode: 'search', query: 'postgres', hours: 48, max_items: 10 },
   get_quora_answers: { links: ['https://www.quora.com/How-do-black-holes-form'], max_items: 5 },
   get_substack_posts: { publications: ['https://garymarcus.substack.com'], max_items: 5 },
