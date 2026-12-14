@@ -56,7 +56,7 @@ const SAMPLE = {
   search_indiamart_suppliers: { queries: ['led lights'], max_items: 10 },
   check_map_and_stock: { stores: ['https://www.allbirds.com/'], min_allowed_price: 90, max_items: 20 },
   find_code_violations: { cities: ['chicago'], keywords: ['roof'], max_items: 20 },
-  check_trust_centers: { vendors: ['https://trust.drata.com/'], required_frameworks: ['SOC 2'] },
+  check_trust_centers: { vendors: ['https://trust.drata.com/', 'notion.so'], required_frameworks: ['SOC 2'] },
   track_saas_pricing: { pages: ['https://linear.app/pricing'] },
   find_podcast_sponsors: { podcast_search: ['startup'], max_items: 20 },
   get_competitor_ads: { advertisers: ['nike.com'], sources: ['google', 'meta'], max_items: 20 },
@@ -257,4 +257,10 @@ test('analyst prompts carry the rubric and name the tool to call', async () => {
   assert.match(text, /Evidence quality/);
   const idea = await client.getPrompt({ name: 'idea-validation', arguments: { idea: 'a drone that plants trees' } });
   assert.match(idea.messages[0].content.text, /validate_idea tool with ideas \["a drone that plants trees"\]/);
+});
+
+test('link-list inputs get a scheme (Apify rejects bare domains)', () => {
+  const t = TOOLS.find((x) => x.name === 'check_trust_centers');
+  const input = t.map(z.object(t.shape).parse({ vendors: ['notion.so', 'https://trust.drata.com/'] }));
+  assert.deepEqual(input.startUrls, [{ url: 'https://notion.so' }, { url: 'https://trust.drata.com/' }]);
 });

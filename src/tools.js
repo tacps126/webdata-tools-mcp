@@ -19,6 +19,9 @@ export const extraInput = z
   .optional()
   .describe('Advanced: extra Actor input fields, merged over the defaults.');
 
+/** Link-list inputs are checked by Apify before the run: give every entry a scheme. */
+const asUrl = (u) => ({ url: /^https?:\/\//i.test(u) ? u : `https://${u}` });
+
 const strings = (desc) => z.array(z.string().min(1)).min(1).describe(desc);
 
 const clean = (obj) =>
@@ -2379,7 +2382,7 @@ export const TOOLS = [
       clean({
         searchKeyword: a.keyword,
         searchArea: a.area,
-        startUrls: a.links?.map((url) => ({ url })),
+        startUrls: a.links?.map(asUrl),
         sortBy: a.sort_by,
         minRating: a.min_rating,
         includeReviews: a.include_reviews || undefined,
@@ -2469,7 +2472,7 @@ export const TOOLS = [
     },
     map: (a) =>
       clean({
-        startUrls: a.stores.map((url) => ({ url })),
+        startUrls: a.stores.map(asUrl),
         minAllowedPrice: a.min_allowed_price,
         mapPrices: a.map_prices,
         maxDiscountPercent: a.max_discount_percent,
@@ -2521,7 +2524,7 @@ export const TOOLS = [
     },
     map: (a) =>
       clean({
-        startUrls: a.vendors.map((url) => ({ url })),
+        startUrls: a.vendors.map(asUrl),
         requiredFrameworks: a.required_frameworks,
         includeSubprocessors: a.include_subprocessors,
         includeFaqs: a.include_faqs || undefined,
@@ -2541,7 +2544,7 @@ export const TOOLS = [
       mode: z.enum(['auto', 'pricing', 'changelog']).default('auto').describe('Read as pricing, changelog, or detect per page.'),
       max_items: maxItems(50, 1000),
     },
-    map: (a) => clean({ startUrls: a.pages.map((url) => ({ url })), mode: a.mode, maxResults: a.max_items }),
+    map: (a) => clean({ startUrls: a.pages.map(asUrl), mode: a.mode, maxResults: a.max_items }),
     limit: (a) => a.max_items,
   },
   {
@@ -2561,7 +2564,7 @@ export const TOOLS = [
     },
     map: (a) =>
       clean({
-        startUrls: a.feeds?.map((url) => ({ url })),
+        startUrls: a.feeds?.map(asUrl),
         podcastSearch: a.podcast_search,
         maxShowsPerSearch: a.max_shows_per_search,
         sponsorKeywords: a.sponsor_keywords,
