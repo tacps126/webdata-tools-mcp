@@ -11631,7 +11631,844 @@
       "execution": {
         "taskSupport": "forbidden"
       }
+    },
+    {
+      "name": "compare_drug_prices",
+      "title": "Compare drug prices across pharmacies and countries",
+      "description": "Prices for a medicine across online pharmacies and official price lists in the US, India and the UK: pack, strength, price per unit, stock and link, with reference prices, shortage status and a summary per drug naming the cheapest same-ingredient option. Useful for patients, benefits teams and pharmacy price research. Runs the Apify Actor tacps126/drug-prices on your Apify account (about $0.002 per price, plus $0.005 per drug summary; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "drugs": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Brand or generic names, optionally with strength, e.g. [\"atorvastatin 20mg\", \"Ozempic\"]."
+          },
+          "countries": {
+            "default": [
+              "US",
+              "IN",
+              "GB"
+            ],
+            "description": "Countries to price in.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "US",
+                "IN",
+                "GB"
+              ]
+            }
+          },
+          "india_cities": {
+            "default": [
+              "Bangalore"
+            ],
+            "description": "Indian cities for local pharmacy prices, e.g. [\"Mumbai\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "same_ingredient": {
+            "default": true,
+            "description": "Include other brands with the same ingredient and strength.",
+            "type": "boolean"
+          },
+          "only_in_stock": {
+            "default": false,
+            "description": "Keep only offers in stock.",
+            "type": "boolean"
+          },
+          "include_summaries": {
+            "default": true,
+            "description": "Add one summary row per drug (cheapest option, spread).",
+            "type": "boolean"
+          },
+          "max_offers_per_source": {
+            "default": 25,
+            "description": "Offers to keep per pharmacy or list.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "max_items": {
+            "default": 300,
+            "description": "Maximum results to return (default 300, max 3000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "drugs"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare drug prices across pharmacies and countries",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "estimate_medical_trip",
+      "title": "Compare surgery costs abroad with the full trip cost",
+      "description": "Cost of a surgery or treatment by country (India, Turkey, Thailand, Mexico, Korea, Germany and more) with clinics, home-country wait times, and the full trip: flights for patient and companions, hotel nights for the recovery stay and the total against the home price. Useful for medical travel planning and health-benefit comparisons. Runs the Apify Actor tacps126/medical-procedure-costs on your Apify account (about $0.05 per country trip estimate, plus $0.005 per price row; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "procedure": {
+            "default": "knee-replacement",
+            "description": "Procedure to price.",
+            "type": "string",
+            "enum": [
+              "knee-replacement",
+              "hip-replacement",
+              "shoulder-replacement",
+              "robotic-knee-replacement",
+              "spinal-fusion",
+              "discectomy",
+              "cataract-one-eye",
+              "cataract-both-eyes",
+              "lasik",
+              "cabg",
+              "angioplasty",
+              "heart-valve-replacement",
+              "ivf",
+              "dental-implant",
+              "all-on-4",
+              "gastric-sleeve",
+              "gastric-bypass",
+              "hysterectomy",
+              "prostatectomy",
+              "thyroidectomy",
+              "hernia-repair",
+              "tonsillectomy",
+              "varicose-veins",
+              "kidney-transplant",
+              "liver-transplant",
+              "bone-marrow-transplant",
+              "proton-therapy",
+              "rhinoplasty",
+              "hair-transplant",
+              "breast-augmentation",
+              "liposuction",
+              "tummy-tuck",
+              "check-up-men",
+              "check-up-women",
+              "colonoscopy",
+              "pet-ct"
+            ]
+          },
+          "countries": {
+            "default": [
+              "IN",
+              "TR",
+              "TH",
+              "MX"
+            ],
+            "description": "Destination country codes, e.g. [\"IN\", \"TR\", \"TH\", \"MX\", \"KR\", \"DE\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "home_country": {
+            "default": "US",
+            "description": "Patient's home country code (for the home price, wait time and flights).",
+            "type": "string"
+          },
+          "home_city": {
+            "default": "New York",
+            "description": "City the patient flies from.",
+            "type": "string"
+          },
+          "companions": {
+            "default": 1,
+            "description": "People travelling with the patient.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "travel_date": {
+            "description": "Departure date (YYYY-MM-DD); default about a month ahead.",
+            "type": "string"
+          },
+          "hotel_level": {
+            "default": "standard",
+            "description": "Hotel class for the recovery stay.",
+            "type": "string",
+            "enum": [
+              "budget",
+              "standard",
+              "comfort"
+            ]
+          },
+          "include_trip": {
+            "default": true,
+            "description": "Add flights and hotel to each country estimate.",
+            "type": "boolean"
+          },
+          "include_clinics": {
+            "default": true,
+            "description": "Add clinics offering the procedure.",
+            "type": "boolean"
+          },
+          "max_clinics_per_country": {
+            "default": 5,
+            "description": "Clinics to list per country.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "max_items": {
+            "default": 100,
+            "description": "Maximum results to return (default 100, max 1000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare surgery costs abroad with the full trip cost",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "compare_energy_plans",
+      "title": "Compare US electricity and gas plans by ZIP code",
+      "description": "Retail electricity and gas offers from the official state shopping sites (Texas, Ohio, Pennsylvania, Massachusetts) by ZIP code: supplier, rate type, price per kWh, term, cancellation fee, renewable share and the monthly cost at your usage against the utility's default rate. Useful for switching decisions, broker leads and energy price research. Runs the Apify Actor tacps126/energy-plans on your Apify account (about $0.0015 per plan; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "zip_codes": {
+            "description": "5-digit ZIP codes, e.g. [\"75201\", \"19103\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "states": {
+            "description": "Read every utility in these states.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "TX",
+                "OH",
+                "PA",
+                "MA"
+              ]
+            }
+          },
+          "energy_types": {
+            "default": [
+              "electricity"
+            ],
+            "description": "Electricity, gas or both.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "electricity",
+                "gas"
+              ]
+            }
+          },
+          "customer_type": {
+            "default": "residential",
+            "description": "Customer type.",
+            "type": "string",
+            "enum": [
+              "residential",
+              "business"
+            ]
+          },
+          "monthly_usage_kwh": {
+            "default": 1000,
+            "description": "Monthly electricity use for the cost estimate.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "rate_types": {
+            "description": "Keep only these rate types.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "variable",
+                "indexed",
+                "introductory",
+                "flat monthly"
+              ]
+            }
+          },
+          "max_rate": {
+            "description": "Highest price per kWh (or per Mcf for gas), e.g. 0.12.",
+            "type": "number",
+            "minimum": 0
+          },
+          "min_term_months": {
+            "description": "Shortest contract term to keep.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "min_renewable_pct": {
+            "description": "Lowest renewable share to keep.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "no_cancellation_fee": {
+            "default": false,
+            "description": "Keep only plans without a cancellation fee.",
+            "type": "boolean"
+          },
+          "only_cheaper_than_default": {
+            "default": false,
+            "description": "Keep only plans cheaper than the utility default rate.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 500,
+            "description": "Maximum results to return (default 500, max 5000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare US electricity and gas plans by ZIP code",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "check_lead_pipes",
+      "title": "Check a US address for lead pipes and tap-water problems",
+      "description": "For a US address: the water system serving it, the service-line material listed for that address (lead, galvanized, unknown, non-lead) where the utility publishes an inventory, lead sampling results, drinking-water violations and PFAS results. Lead-lines mode lists every lead or galvanized line near an address or in a ZIP code. Useful for home buyers, renters, inspectors and replacement contractors. Runs the Apify Actor tacps126/lead-pipes-tap-water on your Apify account (about $0.01 per address check, plus $0.001 per listed line or record; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "addresses": {
+            "description": "Full US street addresses, e.g. [\"5757 Trumbull St, Detroit, MI 48208\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "zip_codes": {
+            "description": "5-digit ZIP codes (lead-lines mode, or a system report per ZIP).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "water_system_ids": {
+            "description": "EPA water system IDs like IL0316000 for a system report without an address.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mode": {
+            "default": "check",
+            "description": "check: one answer per address; lead-lines: list lines near each address or in each ZIP.",
+            "type": "string",
+            "enum": [
+              "check",
+              "lead-lines"
+            ]
+          },
+          "radius_meters": {
+            "default": 300,
+            "description": "Lead-lines mode: distance around each address.",
+            "type": "integer",
+            "minimum": 25,
+            "maximum": 3000
+          },
+          "line_statuses": {
+            "description": "Lead-lines mode: statuses to list (default lead and galvanized requiring replacement).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "lead",
+                "galvanized-requiring-replacement",
+                "galvanized",
+                "unknown",
+                "non-lead"
+              ]
+            }
+          },
+          "include_violations": {
+            "default": true,
+            "description": "Add drinking-water violations of the system.",
+            "type": "boolean"
+          },
+          "include_lead_results": {
+            "default": true,
+            "description": "Add lead and copper sampling results.",
+            "type": "boolean"
+          },
+          "include_pfas": {
+            "default": true,
+            "description": "Add PFAS results.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 500,
+            "description": "Maximum results to return (default 500, max 5000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check a US address for lead pipes and tap-water problems",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "find_grid_capacity",
+      "title": "Find grid interconnection queue projects and capacity by area",
+      "description": "Generation and storage projects waiting to connect to the US grid (MISO, CAISO, NYISO, SPP, ERCOT, ISO-NE): developer-facing fields such as fuel, MW, county, connection point, status and dates, plus summaries per substation and county showing how much capacity is already in line. Useful for solar, wind and storage siting, land deals and energy market research. Runs the Apify Actor tacps126/grid-capacity-finder on your Apify account (about $0.001 per project, plus $0.002 per substation or county summary; spend per call is capped at $0.5).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operators": {
+            "default": [
+              "SPP"
+            ],
+            "description": "Grid operators to read.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "MISO",
+                "CAISO",
+                "NYISO",
+                "SPP",
+                "ERCOT",
+                "ISO-NE"
+              ]
+            }
+          },
+          "states": {
+            "description": "Two-letter state codes, e.g. [\"KS\", \"TX\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counties": {
+            "description": "Counties, e.g. [\"Kern, CA\"].",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "substation_search": {
+            "description": "Words in the connection point, e.g. \"Spearville\" or \"345\".",
+            "type": "string"
+          },
+          "resource_types": {
+            "description": "Resource types to keep.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "solar",
+                "wind",
+                "offshore wind",
+                "storage",
+                "solar + storage",
+                "wind + storage",
+                "hybrid",
+                "gas",
+                "nuclear",
+                "hydro",
+                "geothermal",
+                "coal",
+                "oil",
+                "biomass",
+                "other",
+                "not stated",
+                "load",
+                "transmission"
+              ]
+            }
+          },
+          "statuses": {
+            "default": [
+              "active"
+            ],
+            "description": "Queue statuses to keep.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "active",
+                "withdrawn",
+                "in-service",
+                "suspended"
+              ]
+            }
+          },
+          "min_capacity_mw": {
+            "description": "Smallest project size in MW.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "max_capacity_mw": {
+            "description": "Largest project size in MW.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "requested_after": {
+            "description": "Only requests made on or after (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "include_projects": {
+            "default": true,
+            "description": "One row per project.",
+            "type": "boolean"
+          },
+          "include_substations": {
+            "default": true,
+            "description": "Summary rows per substation.",
+            "type": "boolean"
+          },
+          "include_counties": {
+            "default": true,
+            "description": "Summary rows per county.",
+            "type": "boolean"
+          },
+          "max_items": {
+            "default": 1000,
+            "description": "Maximum results to return (default 1000, max 20000). Cost scales with this.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "extra_input": {
+            "description": "Advanced: extra Actor input fields, merged over the defaults.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Name of the tool that produced the result."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records the Actor returned."
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Number of records included in `items` (can be lower than count when the result is long)."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when records were left out to keep the result short; ask for fewer items."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "description": "The records. Long text fields are shortened to 600 characters."
+          }
+        },
+        "required": [
+          "tool",
+          "count",
+          "shown",
+          "truncated",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find grid interconnection queue projects and capacity by area",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
     }
   ],
-  "version": "0.27.0"
+  "version": "0.28.0"
 }

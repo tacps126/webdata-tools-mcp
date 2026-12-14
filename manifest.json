@@ -3,8 +3,8 @@
   "name": "webdata-tools-mcp",
   "display_name": "Web Data Tools",
   "icon": "icon.png",
-  "version": "0.27.0",
-  "description": "Eighty-nine web-data tools for agents: stock analysis and smart money, brand mentions, jobs, hiring signals, news, public tenders, new laws and bills, Indian district notices, grants and funding calls, government updates, weather and disaster alerts, research papers and patents, field trends and idea validation, prediction markets, sports, lottery, podcasts, startup funding, property auctions, local business leads, clinical trials, CVEs, FDA device clearances, US healthcare providers, US import records, reviews, contacts, real estate, Shopify, Home Depot, wholesale sourcing (Alibaba, 1688, AliExpress, IndiaMART), exhibitors, events, BBB, GitHub, Hacker News, Quora, Substack, Twitch, Kick, Bilibili, Vinted, Tabelog, competitor ads, podcast sponsors, trust centers, SaaS pricing, code violations, broadband and Indian telecom plans.",
+  "version": "0.28.0",
+  "description": "Ninety-four web-data tools for agents: stock analysis and smart money, brand mentions, jobs, hiring signals, news, public tenders, new laws and bills, Indian district notices, grants and funding calls, government updates, weather and disaster alerts, research papers and patents, field trends and idea validation, prediction markets, sports, lottery, podcasts, startup funding, property auctions, local business leads, clinical trials, CVEs, FDA device clearances, US healthcare providers, US import records, reviews, contacts, real estate, Shopify, Home Depot, wholesale sourcing (Alibaba, 1688, AliExpress, IndiaMART), exhibitors, events, BBB, GitHub, Hacker News, Quora, Substack, Twitch, Kick, Bilibili, Vinted, Tabelog, competitor ads, podcast sponsors, trust centers, SaaS pricing, code violations, broadband and Indian telecom plans, US energy plans, grid queues, lead pipes, drug prices and surgery costs abroad.",
   "long_description": "Runs ready-made Apify Actors (published by tacps126) on your own Apify account and returns clean JSON. Covers job postings from career pages, remote-job feeds, Wellfound, Dice, Indeed and Naukri, hiring signals, Google News, official government updates (US Federal Register, GOV.UK, European Commission, SEC, RBI, SEBI), public tenders and contract awards (US SAM.gov, EU TED, UK, France, Spain, Germany, Netherlands, Canada, Colombia, Australia, South Africa), research papers, preprints and patents, technology-field landscapes and idea validation, Trustpilot and app-store reviews, YouTube transcripts, new laws and bills, sanctions screening, product recalls, company registers, website contact details, German property listings, Shopify products and store analysis, trade-show exhibitor lists and upcoming events, prediction-market odds (Kalshi, Polymarket, Manifold, PredictIt), sports scores, box scores and betting lines, lottery results, podcasts, startup funding rounds, court and bank property auctions, local businesses by category and city, clinical trials (ClinicalTrials.gov), CVE vulnerabilities (NVD, CISA KEV, EPSS), FDA 510(k) and PMA device clearances, US healthcare providers (NPI Registry) and US import records (importers, suppliers, bills of lading). Two analyst prompts (field-opportunity-analysis, idea-validation) turn the research tools into a model-agnostic innovation analyst. You pay Apify per result (about $1-3 per 1,000); every call has a spend cap.",
   "author": {
     "name": "tacps126",
@@ -400,6 +400,26 @@
     {
       "name": "get_india_telecom_tariffs",
       "description": "Every published Indian mobile and broadband tariff (Airtel, Jio, Vi, BSNL, MTNL, fibre ISPs) by telecom circle: price, validity, data, calls, SMS and OTT benefits. Useful for plan comparison, telecom pricing research and app content."
+    },
+    {
+      "name": "compare_drug_prices",
+      "description": "Prices for a medicine across online pharmacies and official price lists in the US, India and the UK: pack, strength, price per unit, stock and link, with reference prices, shortage status and a summary per drug naming the cheapest same-ingredient option. Useful for patients, benefits teams and pharmacy price research."
+    },
+    {
+      "name": "estimate_medical_trip",
+      "description": "Cost of a surgery or treatment by country (India, Turkey, Thailand, Mexico, Korea, Germany and more) with clinics, home-country wait times, and the full trip: flights for patient and companions, hotel nights for the recovery stay and the total against the home price. Useful for medical travel planning and health-benefit comparisons."
+    },
+    {
+      "name": "compare_energy_plans",
+      "description": "Retail electricity and gas offers from the official state shopping sites (Texas, Ohio, Pennsylvania, Massachusetts) by ZIP code: supplier, rate type, price per kWh, term, cancellation fee, renewable share and the monthly cost at your usage against the utility's default rate. Useful for switching decisions, broker leads and energy price research."
+    },
+    {
+      "name": "check_lead_pipes",
+      "description": "For a US address: the water system serving it, the service-line material listed for that address (lead, galvanized, unknown, non-lead) where the utility publishes an inventory, lead sampling results, drinking-water violations and PFAS results. Lead-lines mode lists every lead or galvanized line near an address or in a ZIP code. Useful for home buyers, renters, inspectors and replacement contractors."
+    },
+    {
+      "name": "find_grid_capacity",
+      "description": "Generation and storage projects waiting to connect to the US grid (MISO, CAISO, NYISO, SPP, ERCOT, ISO-NE): developer-facing fields such as fuel, MW, county, connection point, status and dates, plus summaries per substation and county showing how much capacity is already in line. Useful for solar, wind and storage siting, land deals and energy market research."
     }
   ],
   "prompts": [
