@@ -3,9 +3,9 @@
   "name": "webdata-tools-mcp",
   "display_name": "Web Data Tools",
   "icon": "icon.png",
-  "version": "0.28.0",
+  "version": "0.29.0",
   "description": "Ninety-four web-data tools for agents: stock analysis and smart money, brand mentions, jobs, hiring signals, news, public tenders, new laws and bills, Indian district notices, grants and funding calls, government updates, weather and disaster alerts, research papers and patents, field trends and idea validation, prediction markets, sports, lottery, podcasts, startup funding, property auctions, local business leads, clinical trials, CVEs, FDA device clearances, US healthcare providers, US import records, reviews, contacts, real estate, Shopify, Home Depot, wholesale sourcing (Alibaba, 1688, AliExpress, IndiaMART), exhibitors, events, BBB, GitHub, Hacker News, Quora, Substack, Twitch, Kick, Bilibili, Vinted, Tabelog, competitor ads, podcast sponsors, trust centers, SaaS pricing, code violations, broadband and Indian telecom plans, US energy plans, grid queues, lead pipes, drug prices and surgery costs abroad.",
-  "long_description": "Runs ready-made Apify Actors (published by tacps126) on your own Apify account and returns clean JSON. Covers job postings from career pages, remote-job feeds, Wellfound, Dice, Indeed and Naukri, hiring signals, Google News, official government updates (US Federal Register, GOV.UK, European Commission, SEC, RBI, SEBI), public tenders and contract awards (US SAM.gov, EU TED, UK, France, Spain, Germany, Netherlands, Canada, Colombia, Australia, South Africa), research papers, preprints and patents, technology-field landscapes and idea validation, Trustpilot and app-store reviews, YouTube transcripts, new laws and bills, sanctions screening, product recalls, company registers, website contact details, German property listings, Shopify products and store analysis, trade-show exhibitor lists and upcoming events, prediction-market odds (Kalshi, Polymarket, Manifold, PredictIt), sports scores, box scores and betting lines, lottery results, podcasts, startup funding rounds, court and bank property auctions, local businesses by category and city, clinical trials (ClinicalTrials.gov), CVE vulnerabilities (NVD, CISA KEV, EPSS), FDA 510(k) and PMA device clearances, US healthcare providers (NPI Registry) and US import records (importers, suppliers, bills of lading). Two analyst prompts (field-opportunity-analysis, idea-validation) turn the research tools into a model-agnostic innovation analyst. You pay Apify per result (about $1-3 per 1,000); every call has a spend cap.",
+  "long_description": "Runs ready-made Apify Actors (published by tacps126) on your own Apify account and returns clean JSON. Covers job postings from career pages, remote-job feeds, Wellfound, Dice, Indeed and Naukri, hiring signals, Google News, official government updates (US Federal Register, GOV.UK, European Commission, SEC, RBI, SEBI), public tenders and contract awards (US SAM.gov, EU TED, UK, France, Spain, Germany, Netherlands, Canada, Colombia, Australia, South Africa), research papers, preprints and patents, technology-field landscapes and idea validation, Trustpilot and app-store reviews, YouTube transcripts, new laws and bills, sanctions screening, product recalls, company registers, website contact details, German property listings, Shopify products and store analysis, trade-show exhibitor lists and upcoming events, prediction-market odds (Kalshi, Polymarket, Manifold, PredictIt), sports scores, box scores and betting lines, lottery results, podcasts, startup funding rounds, court and bank property auctions, local businesses by category and city, clinical trials (ClinicalTrials.gov), CVE vulnerabilities (NVD, CISA KEV, EPSS), FDA 510(k) and PMA device clearances, US healthcare providers (NPI Registry) and US import records (importers, suppliers, bills of lading). 42 workflow prompts chain the tools for common jobs (cheapest medicine, energy plan switch, company due diligence, sanctions screening, competitor teardown, tender and grant finder, job shortlist, local lead list, supplier sourcing, field opportunity analysis and more). You pay Apify per result (about $1-3 per 1,000); every call has a spend cap.",
   "author": {
     "name": "tacps126",
     "email": "tacps126@gmail.com",
@@ -439,6 +439,372 @@
         "idea"
       ],
       "text": "Call the validate_idea tool with ideas [\"${arguments.idea}\"].\nThen use only its record as the evidence. If the idea is broad, you may also call analyze_field on its core technology for growth and industry signals.\n\nYou are a pragmatic technology and innovation analyst. Assess the idea against the evidence:\nhow new it is (crowdedness, closest prior work), whether the timing is right (growth), who is already working on it\n(researchers, institutions, companies), what it would take to build (capital bucket: under $50k, $50k-$1M, over $1M),\nthe main risks, and the three most useful next steps. Be specific, cite the evidence, and say when it is thin.\n\nHow to read the evidence:\n- scores.opportunity (0-100) and scores.why: the overall ranking and the signals behind it.\n- scores.momentum (0-100): research output in the last two full years against the two before; 50 = about +40%.\n- scores.labToMarketGap (0-100): high momentum with few company authors - research is ahead of products.\n- industry.recentShare: share of recent works with a company author (under 5% academic, 5-15% engaging, over 15% active); industry.trend says whether companies are moving in or out.\n- scores.geographicConcentration: share of the top country among the leading countries; high means one country dominates (supply-chain, policy and partner risk).\n- risingTopics: sub-topics whose share grew most; standoutRecentWorks: the most cited recent papers.\n- topCompanies / keyResearchers / topInstitutions / topFunders: who to partner with, hire from, license from or compete against.\n- reviewShare: a high share of review papers means the field is consolidating.\n- broaderSpace / position (validation): the biggest neighbouring space with one term left out; \"open niche in a crowded field\" means the application is new but the technology around it is busy (competition for talent, suppliers and attention; also proof the base technology works).\n- relatedPatents: the newest patents on the subject (likelyExpiredByTerm = filed 20+ years ago).\n- freeToUsePatents: older European patents that look free to use: expired by term, dead everywhere (withdrawn/refused/revoked), or lapsed in some countries (legalStatus.lapsedIn; feesPaidIn = still maintained there). Never legal advice; national rights and extensions can differ.\n- patentTrend: worldwide patent publications in the last two full years vs the two before. Patents rising faster than papers = commercialisation; papers rising without patents = still in the lab.\nSmall counts make percentages noisy - say so when growth.stage reports it.\n\nAnswer in these sections: Novelty, Closest prior work, Timing, Who is already there,\nCapital (bucket and why), Risks, Next steps (three), Evidence quality (strong, moderate or thin)."
+    },
+    {
+      "name": "cheapest-medicine",
+      "description": "Compare one or more medicines across online pharmacies and official price lists (US, India, UK), with generics that have the same ingredient, and say where to buy.",
+      "arguments": [
+        "drugs",
+        "countries",
+        "city"
+      ],
+      "text": "Compare one or more medicines across online pharmacies and official price lists (US, India, UK), with generics that have the same ingredient, and say where to buy.\n\nSteps:\n1. Call compare_drug_prices with drugs: ${arguments.drugs}, countries: ${arguments.countries}, india_cities: ${arguments.city}, same_ingredient: true, only_in_stock: true, include_summaries: true.\n2. Group the offers per medicine and strength; compare price per unit (per tablet), not per pack.\n3. Pick the cheapest in-stock offer per country, the cheapest generic with the same ingredient, and the gap between countries.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n- Never advise changing a medicine or dose; say to ask a pharmacist or doctor before switching to a generic.\n\nAnswer: A short answer first (where it is cheapest and the price per unit), then a table per medicine: pharmacy, pack, price, price per unit, in stock, link. End with what to check (prescription rules, shipping, same strength and form)."
+    },
+    {
+      "name": "energy-plan-switch",
+      "description": "Compare retail electricity and gas plans for a US ZIP code against the default utility price and name the plans worth switching to.",
+      "arguments": [
+        "zip",
+        "usage_kwh",
+        "prefs"
+      ],
+      "text": "Compare retail electricity and gas plans for a US ZIP code against the default utility price and name the plans worth switching to.\n\nSteps:\n1. Call compare_energy_plans with zip_codes: ${arguments.zip}, monthly_usage_kwh: ${arguments.usage_kwh}, energy_types: electricity and set the filters that match \"${arguments.prefs}\" (rate_types, no_cancellation_fee, min_renewable_pct, min_term_months).\n2. Rank by the monthly cost at the user's usage, including all charges. Compare with the utility default price when the rows carry one.\n3. Name picks: cheapest overall, cheapest fixed with no cancellation fee, cheapest 12+ months, cheapest 100% renewable.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: The yearly saving against the default first, then a picks table (plan, provider, rate, term, cancellation fee, renewable share, monthly cost, link) and what to check before signing (introductory rates, minimum usage charges, contract end)."
+    },
+    {
+      "name": "internet-and-phone-plans",
+      "description": "Internet providers serving a postal code (US, India, UK, Canada, Australia, Germany and more) and, in India, every mobile and broadband tariff by circle.",
+      "arguments": [
+        "country",
+        "postal_code",
+        "circle",
+        "needs"
+      ],
+      "text": "Internet providers serving a postal code (US, India, UK, Canada, Australia, Germany and more) and, in India, every mobile and broadband tariff by circle.\n\nSteps:\n1. Call compare_broadband_providers with country: ${arguments.country}, postal_codes: ${arguments.postal_code} and set min_download_mbps, max_monthly_price and connection_types from \"${arguments.needs}\".\n2. Call get_india_telecom_tariffs with circles: ${arguments.circle}, billing_types: prepaid, and filter from \"${arguments.needs}\" (min_validity_days, only_with_ott).\n3. Compare price per month (and for mobile, price per day and per GB).\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Best value pick first with the reason, then a table: provider or operator, plan, speed or data, validity, price, price per month or per day, link."
+    },
+    {
+      "name": "home-water-check",
+      "description": "For a US address or ZIP code: the water system that serves it, the service line material on record, lead at the tap over time, PFAS tests and violations.",
+      "arguments": [
+        "address",
+        "zip"
+      ],
+      "text": "For a US address or ZIP code: the water system that serves it, the service line material on record, lead at the tap over time, PFAS tests and violations.\n\nSteps:\n1. Call check_lead_pipes with addresses: ${arguments.address}, mode: check, include_lead_results: true, include_pfas: true, include_violations: true.\n2. Read the service line status (lead, galvanized, not lead, not known), the latest lead 90th percentile against the 15 ppb action level, PFAS against EPA limits, and health-based violations.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n- Service-line records are what the utility published; a line marked not known may still be lead. Lead results are a system-wide percentile, not a test of this tap. Never say the water is safe for a specific home.\n\nAnswer: A one-line answer (is there lead on record, is the water system over any limit), then the facts with dates, then next steps: ask the utility for a free tap test if the line is lead, galvanized or not known; use a certified filter meanwhile."
+    },
+    {
+      "name": "surgery-abroad-plan",
+      "description": "Cost of a procedure in several countries next to the price at home, with flights, hotel, recovery days and waiting times.",
+      "arguments": [
+        "procedure",
+        "home",
+        "countries"
+      ],
+      "text": "Cost of a procedure in several countries next to the price at home, with flights, hotel, recovery days and waiting times.\n\nSteps:\n1. Call estimate_medical_trip with procedure: ${arguments.procedure}, home_country and home_city from \"${arguments.home}\", countries: ${arguments.countries}, include_trip: true, companions: 1.\n2. Compare the total trip cost per country with the home price; keep each row's calculation line so the user can check it.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n- This is a cost estimate, not medical advice; the user should decide with their doctor.\n\nAnswer: The saving per country first, then a table: country, procedure price, flights, hotel and stay, total, against home, waiting time. Then what the estimate leaves out (complications, follow-up care, insurance, accreditation) and questions to ask a clinic."
+    },
+    {
+      "name": "clinical-trial-finder",
+      "description": "Recruiting clinical trials for a condition or drug, by place, phase and sponsor, with sites and contacts.",
+      "arguments": [
+        "condition",
+        "location",
+        "intervention"
+      ],
+      "text": "Recruiting clinical trials for a condition or drug, by place, phase and sponsor, with sites and contacts.\n\nSteps:\n1. Call search_clinical_trials with condition: ${arguments.condition}, location: ${arguments.location}, intervention: ${arguments.intervention}, statuses: RECRUITING.\n2. Group by phase and sponsor; for each trial keep the sites near the user, the main eligibility points and the contact.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: A table: trial (NCT link), phase, sponsor, what is tested, nearest site, contact. Then a note to discuss eligibility with a doctor."
+    },
+    {
+      "name": "medtech-market-scan",
+      "description": "Recent FDA clearances and approvals for a device type, who got them, related trials and recalls: a quick competitive picture for medtech.",
+      "arguments": [
+        "device"
+      ],
+      "text": "Recent FDA clearances and approvals for a device type, who got them, related trials and recalls: a quick competitive picture for medtech.\n\nSteps:\n1. Call search_fda_device_clearances with device_name: ${arguments.device}, decided_within_days: 730.\n2. Call search_clinical_trials with intervention: ${arguments.device}.\n3. Call search_recalls with keywords: ${arguments.device}, categories: device.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Who cleared what and when (table), active trials by sponsor, recalls with their reasons, and what this says about the market (crowded, early, safety issues)."
+    },
+    {
+      "name": "find-a-provider",
+      "description": "US doctors, dentists, therapists and clinics by specialty and place from the official NPI Registry, with phone and address.",
+      "arguments": [
+        "specialty",
+        "place"
+      ],
+      "text": "US doctors, dentists, therapists and clinics by specialty and place from the official NPI Registry, with phone and address.\n\nSteps:\n1. Call search_healthcare_providers with specialties: ${arguments.specialty}, and cities, states or postal_codes from \"${arguments.place}\", with_phone_only: true.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: A table: name, specialty, practice address, phone, NPI. Note that the registry does not say whether a provider takes new patients or an insurance plan."
+    },
+    {
+      "name": "job-search-shortlist",
+      "description": "Search the right job boards for a role and place, remove duplicates, and rank the jobs against the person's profile.",
+      "arguments": [
+        "role",
+        "place",
+        "profile"
+      ],
+      "text": "Search the right job boards for a role and place, remove duplicates, and rank the jobs against the person's profile.\n\nSteps:\n1. Pick the boards by place for \"${arguments.place}\": remote: find_remote_jobs; US: search_indeed_jobs (country us) and search_tech_jobs for tech roles; UK, Ireland, Canada, Australia, Germany, France, Netherlands, Singapore: search_indeed_jobs with that country; other Europe: search_europe_jobs; Asia-Pacific: search_asia_pacific_jobs; India: search_naukri_jobs; startups: search_startup_jobs.\n2. Search \"${arguments.role}\" on two or three of them, posted in the last 14 days, max_items 30 each. Where the tool has a profile field, pass \"${arguments.profile}\" to score the match.\n3. Merge and drop duplicates (same company and title). Rank by fit with the profile, salary and freshness.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: The top 10: title, company, place or remote, salary, posted date, why it fits, link. Then gaps (skills many of these jobs ask for that the profile lacks)."
+    },
+    {
+      "name": "salary-benchmark",
+      "description": "Pay ranges for a role and place from job postings that show salary.",
+      "arguments": [
+        "role",
+        "place"
+      ],
+      "text": "Pay ranges for a role and place from job postings that show salary.\n\nSteps:\n1. Search \"${arguments.role}\" in \"${arguments.place}\" on the board that fits the place (search_indeed_jobs, search_europe_jobs, search_naukri_jobs or find_remote_jobs), max_items 50, keeping only rows with a salary.\n2. Convert to yearly pay in one currency; drop hourly or daily rates you cannot convert reliably and say so.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Median, middle half and range, by seniority where the rows show it, with the number of postings behind each figure and links to examples."
+    },
+    {
+      "name": "stock-check",
+      "description": "A plain read on one or more tickers: verdict with reasons, what moved today and why, and what funds, insiders and Congress did.",
+      "arguments": [
+        "tickers"
+      ],
+      "text": "A plain read on one or more tickers: verdict with reasons, what moved today and why, and what funds, insiders and Congress did.\n\nSteps:\n1. Call analyze_stocks with tickers: ${arguments.tickers}.\n2. Call get_market_pulse with tickers: ${arguments.tickers}.\n3. Call track_smart_money with tickers: ${arguments.tickers}, congress_trades: true.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n- Not investment advice: describe the data, never tell the user to buy or sell.\n\nAnswer: Per ticker: the verdict and confidence, the two or three reasons, what disagrees, today's alerts, and smart-money moves with dates. End with the risks."
+    },
+    {
+      "name": "smart-money-watch",
+      "description": "Hedge fund 13F changes, large stakes, insider and Congress trades, and unusual options activity for tickers or funds.",
+      "arguments": [
+        "tickers",
+        "funds"
+      ],
+      "text": "Hedge fund 13F changes, large stakes, insider and Congress trades, and unusual options activity for tickers or funds.\n\nSteps:\n1. Call track_smart_money with tickers: ${arguments.tickers}, funds: ${arguments.funds}, changes_only: true, congress_trades: true, options_activity: true.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n- Not investment advice.\n\nAnswer: What changed, biggest first: who, what, how much, when, with the filing link. Then what it can and cannot tell (13F data is up to 45 days old)."
+    },
+    {
+      "name": "prediction-odds",
+      "description": "Market-implied odds for an event across Kalshi, Polymarket, Manifold and PredictIt, with recent moves.",
+      "arguments": [
+        "question"
+      ],
+      "text": "Market-implied odds for an event across Kalshi, Polymarket, Manifold and PredictIt, with recent moves.\n\nSteps:\n1. Call get_prediction_markets with search: ${arguments.question}, status: open, history_days: 30.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: The probability per platform and outcome, the 24 hour and 30 day move, volume, and where platforms disagree."
+    },
+    {
+      "name": "company-due-diligence",
+      "description": "One brief on a company: official register record, sanctions screening, public contracts, recalls, reviews, news, security posture and hiring.",
+      "arguments": [
+        "company",
+        "website"
+      ],
+      "text": "One brief on a company: official register record, sanctions screening, public contracts, recalls, reviews, news, security posture and hiring.\n\nSteps:\n1. Call find_companies with mode: search, names: ${arguments.company} (status, registration date, address, officers where the register has them).\n2. Call screen_sanctions with names: ${arguments.company}, entity_type: entity.\n3. Call search_google_news with query: ${arguments.company}, timeframe: 1y.\n4. Call get_trustpilot_reviews for the company (${arguments.website}) with max_reviews 50.\n5. If it sells products, call search_recalls with keywords: the company name. If it may sell to governments, call get_supplier_contracts with suppliers: the company name.\n6. Call check_trust_centers with vendors: ${arguments.website}, and find_website_contacts with websites: ${arguments.website}.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n- A sanctions hit is a possible match until the date of birth, country or registration number confirms it; say so.\n\nAnswer: A one-paragraph verdict (green, amber or red flags), then sections: Identity, Sanctions, Legal and regulatory, Reputation, Security, Activity (contracts, hiring), each with links and dates. List what could not be checked."
+    },
+    {
+      "name": "sanctions-screening",
+      "description": "Screen people and organisations against OFAC, UN, EU, UK and other official sanctions lists, with match scores.",
+      "arguments": [
+        "names",
+        "country"
+      ],
+      "text": "Screen people and organisations against OFAC, UN, EU, UK and other official sanctions lists, with match scores.\n\nSteps:\n1. Call screen_sanctions with names: ${arguments.names}, country: ${arguments.country}, min_score: 80.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n- Never call a person sanctioned on a name match alone.\n\nAnswer: Per name: clear, possible match or strong match, with the list, the listed name, score, program and the identifiers that confirm or rule it out."
+    },
+    {
+      "name": "vendor-security-review",
+      "description": "SOC 2, ISO 27001 and other frameworks from vendors' trust centers, subprocessors, plus recent known-exploited vulnerabilities in their products.",
+      "arguments": [
+        "vendors",
+        "frameworks"
+      ],
+      "text": "SOC 2, ISO 27001 and other frameworks from vendors' trust centers, subprocessors, plus recent known-exploited vulnerabilities in their products.\n\nSteps:\n1. Call check_trust_centers with vendors: ${arguments.vendors}, required_frameworks: ${arguments.frameworks}, include_subprocessors: true.\n2. Call search_vulnerabilities with vendors set to the vendors' company names, within_days: 180, known_exploited_only: true.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: A table: vendor, frameworks shown, missing required ones, subprocessors count, security contact, recent exploited CVEs. Then the questions to send each vendor."
+    },
+    {
+      "name": "competitor-teardown",
+      "description": "What a competitor is doing now: ads it runs, pricing and changelog, hiring, reviews and news.",
+      "arguments": [
+        "competitor",
+        "website"
+      ],
+      "text": "What a competitor is doing now: ads it runs, pricing and changelog, hiring, reviews and news.\n\nSteps:\n1. Call get_competitor_ads with advertisers: ${arguments.competitor}, active_status: active.\n2. Call track_saas_pricing with pages: ${arguments.website}/pricing (and its changelog page if it has one).\n3. Call get_company_jobs with company_names: ${arguments.competitor}, then call get_trustpilot_reviews (or get_app_reviews for an app) and search_google_news with query: ${arguments.competitor}.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Sections: Positioning (from ads), Pricing and recent changes, Where they invest (hiring by team and place), What customers complain about, News. End with three openings for the user."
+    },
+    {
+      "name": "ad-creative-research",
+      "description": "Ads competitors run across Google, Meta, LinkedIn, TikTok and Pinterest: messages, offers, formats and how long they run.",
+      "arguments": [
+        "advertisers",
+        "keywords",
+        "country"
+      ],
+      "text": "Ads competitors run across Google, Meta, LinkedIn, TikTok and Pinterest: messages, offers, formats and how long they run.\n\nSteps:\n1. Call get_competitor_ads with advertisers: ${arguments.advertisers}, keywords: ${arguments.keywords}, country: ${arguments.country}, max_ads_per_advertiser: 30.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Patterns: main messages and offers, formats, platforms, longest-running ads (a sign they work), with example links. Then three ad angles the user could test."
+    },
+    {
+      "name": "saas-pricing-watch",
+      "description": "Plans, prices and limits from several SaaS pricing pages, and dated changelog entries.",
+      "arguments": [
+        "pages"
+      ],
+      "text": "Plans, prices and limits from several SaaS pricing pages, and dated changelog entries.\n\nSteps:\n1. Call track_saas_pricing with pages: ${arguments.pages}.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: A comparison table per tier (price per seat per month, billing, key limits), recent changes with dates, and where the user's pricing sits."
+    },
+    {
+      "name": "brand-mentions-digest",
+      "description": "Mentions across news, X, Threads, Bluesky, YouTube, Instagram, TikTok, Trustpilot and app reviews, with sentiment and the posts that matter.",
+      "arguments": [
+        "brand",
+        "days"
+      ],
+      "text": "Mentions across news, X, Threads, Bluesky, YouTube, Instagram, TikTok, Trustpilot and app reviews, with sentiment and the posts that matter.\n\nSteps:\n1. Call monitor_brand with brand: ${arguments.brand}, lookback_days: ${arguments.days}.\n2. For tech brands also call search_hacker_news with mode: search, query: ${arguments.brand}.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Sentiment split, top themes, the five mentions with most reach (with links), complaints that repeat, and what to reply to first."
+    },
+    {
+      "name": "review-insights",
+      "description": "Reviews from Trustpilot or the app stores grouped into themes: what people love, what breaks, what they ask for.",
+      "arguments": [
+        "company",
+        "app"
+      ],
+      "text": "Reviews from Trustpilot or the app stores grouped into themes: what people love, what breaks, what they ask for.\n\nSteps:\n1. Call get_trustpilot_reviews with companies: ${arguments.company}, max_reviews: 200, sort: recency.\n2. Call get_app_reviews with apps: ${arguments.app}, max_items: 200.\n3. Group into themes with counts and the star split per theme; quote short lines as evidence.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Themes ranked by count: praise, problems, requests, each with a share and two short quotes with links. Then the three fixes that would lift the rating most."
+    },
+    {
+      "name": "local-lead-list",
+      "description": "Every business of given kinds in a city with website, email and phone, plus BBB profiles for US trades.",
+      "arguments": [
+        "categories",
+        "city",
+        "country"
+      ],
+      "text": "Every business of given kinds in a city with website, email and phone, plus BBB profiles for US trades.\n\nSteps:\n1. Call find_local_businesses with categories: ${arguments.categories}, city: ${arguments.city}, country_code: ${arguments.country}, exclude_chains: true, require_website: true.\n2. If the country is the US, also call search_bbb_businesses with search_terms: ${arguments.categories}, location: ${arguments.city}.\n3. Merge on name and phone; keep one row per business.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n- Public business contacts only; follow the outreach law where the user is (CAN-SPAM, GDPR, CASL).\n\nAnswer: A table: business, category, address, phone, email, website, rating or BBB rating, source. Then counts (how many with email, phone, website)."
+    },
+    {
+      "name": "contractor-leads-from-violations",
+      "description": "Open building and housing code cases in US cities (roofing, plumbing, electrical and more): property owners who must fix something.",
+      "arguments": [
+        "cities",
+        "trades"
+      ],
+      "text": "Open building and housing code cases in US cities (roofing, plumbing, electrical and more): property owners who must fix something.\n\nSteps:\n1. Call find_code_violations with cities: ${arguments.cities}, trades: ${arguments.trades}, only_open: true.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Cases by trade and area with counts, then the newest 20: address, violation, date opened, status, link."
+    },
+    {
+      "name": "trade-show-prospects",
+      "description": "Exhibitors of a trade show with booth, website, email and phone, ready for pre-show outreach.",
+      "arguments": [
+        "show",
+        "filter"
+      ],
+      "text": "Exhibitors of a trade show with booth, website, email and phone, ready for pre-show outreach.\n\nSteps:\n1. Call get_trade_show_exhibitors with shows: ${arguments.show}, include_contacts: true.\n2. Keep exhibitors that match \"${arguments.filter}\" by category and country.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: A table: company, country, hall and booth, categories, website, email, phone. Then a two-line opener that mentions the show."
+    },
+    {
+      "name": "tender-finder",
+      "description": "Open public tenders matching what the user sells, across US, EU, UK and other official portals, with deadlines and values.",
+      "arguments": [
+        "offer",
+        "countries"
+      ],
+      "text": "Open public tenders matching what the user sells, across US, EU, UK and other official portals, with deadlines and values.\n\nSteps:\n1. Call search_tenders with keywords from \"${arguments.offer}\", countries: ${arguments.countries}, notice_types: tender, posted_within_days: 30.\n2. Call get_supplier_contracts for two or three competitors the user names, or search_tenders with notice_types: award, to see who wins and at what price.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Open tenders by deadline: title, buyer, country, value, deadline, link. Then who usually wins this kind of contract and at what value."
+    },
+    {
+      "name": "grant-finder",
+      "description": "Open and upcoming public funding calls (US Grants.gov, EU Funding and Tenders and others) by topic and country.",
+      "arguments": [
+        "topic",
+        "countries"
+      ],
+      "text": "Open and upcoming public funding calls (US Grants.gov, EU Funding and Tenders and others) by topic and country.\n\nSteps:\n1. Call search_grants with keywords: ${arguments.topic}, countries: ${arguments.countries}, min_days_to_deadline: 14, include_forecasts: true.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Calls by deadline: programme, funder, amount, deadline, who can apply, link. Mark forecasts as not yet open."
+    },
+    {
+      "name": "regulatory-watch",
+      "description": "New laws, regulator updates, proposed rules with comment deadlines and recalls for an industry and countries.",
+      "arguments": [
+        "industry",
+        "countries",
+        "days"
+      ],
+      "text": "New laws, regulator updates, proposed rules with comment deadlines and recalls for an industry and countries.\n\nSteps:\n1. Call search_legislation with keywords: ${arguments.industry}, countries: ${arguments.countries}, posted_within_days: ${arguments.days}.\n2. Call search_gov_updates with keywords: ${arguments.industry}, jurisdictions: ${arguments.countries}, posted_within_days: ${arguments.days}.\n3. If the industry sells products, call search_recalls with keywords: ${arguments.industry}, countries: ${arguments.countries}.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n- Not legal advice.\n\nAnswer: What changed, most important first: title, jurisdiction, kind (law, rule, proposed rule, guidance, recall), date, what it means in one line, link. List open comment deadlines separately."
+    },
+    {
+      "name": "safety-alerts",
+      "description": "Weather and disaster warnings in force from national services, plus product recalls, for a country or region.",
+      "arguments": [
+        "place"
+      ],
+      "text": "Weather and disaster warnings in force from national services, plus product recalls, for a country or region.\n\nSteps:\n1. Call get_alerts with countries and states from \"${arguments.place}\", min_severity: moderate.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Warnings in force by severity: hazard, area, from and until, what to do, link."
+    },
+    {
+      "name": "supplier-sourcing",
+      "description": "Suppliers for a product from Alibaba, 1688, AliExpress and IndiaMART with price, MOQ and ratings, plus who imports it into the US.",
+      "arguments": [
+        "product",
+        "target_price"
+      ],
+      "text": "Suppliers for a product from Alibaba, 1688, AliExpress and IndiaMART with price, MOQ and ratings, plus who imports it into the US.\n\nSteps:\n1. Call search_china_wholesale with queries: ${arguments.product}, max_items 30.\n2. Call search_indiamart_suppliers with queries: ${arguments.product}, market: export, max_items 30.\n3. Optionally call search_import_records with the top importers' names to see who buys from which factories.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: A shortlist: supplier, country, price range, MOQ, rating and years, verification, link, and whether it meets the target price when one is given. Then questions to send in the first message (samples, lead time, certifications)."
+    },
+    {
+      "name": "price-and-stock-watch",
+      "description": "Read online stores' catalogues, flag products under the brand's minimum advertised price and list stock-outs and deep discounts.",
+      "arguments": [
+        "stores",
+        "map_list"
+      ],
+      "text": "Read online stores' catalogues, flag products under the brand's minimum advertised price and list stock-outs and deep discounts.\n\nSteps:\n1. Call check_map_and_stock with stores: ${arguments.stores}, map_prices: ${arguments.map_list}.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Per store: products below MAP (price, MAP, gap), out of stock, deepest discounts, each with links. Then which store to contact first."
+    },
+    {
+      "name": "marketplace-price-compare",
+      "description": "The same product on Amazon, Walmart, Home Depot, Shopify stores, MercadoLibre or Coles: price, was-price, rating and stock.",
+      "arguments": [
+        "product",
+        "country"
+      ],
+      "text": "The same product on Amazon, Walmart, Home Depot, Shopify stores, MercadoLibre or Coles: price, was-price, rating and stock.\n\nSteps:\n1. For US: call get_amazon_products, get_walmart_products (and get_home_depot_products for home and tools) with queries: ${arguments.product}, max_items 10 each. For Latin America use get_mercadolibre_products; for Australia get_coles_products for groceries. Country: ${arguments.country}.\n2. Match the same model across sources; leave out accessories and bundles.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Cheapest offer first, then a table: store, price, was-price, rating and reviews, in stock, link."
+    },
+    {
+      "name": "home-search",
+      "description": "Listings in the US (city or ZIP), Germany and Austria, with price per square metre or foot and what is new.",
+      "arguments": [
+        "place",
+        "offer",
+        "needs"
+      ],
+      "text": "Listings in the US (city or ZIP), Germany and Austria, with price per square metre or foot and what is new.\n\nSteps:\n1. US: call search_us_property_listings with locations: ${arguments.place}, offer_type: ${arguments.offer}. Germany or Austria: call search_german_property_listings with locations: ${arguments.place}, offer_type: ${arguments.offer}. Set min/max price, rooms and area from \"${arguments.needs}\".\n2. For US homes the user is serious about, call check_lead_pipes with the address.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: The best 10 by value: address, price, size, price per unit area, rooms, days listed, link. Then the price range in the area."
+    },
+    {
+      "name": "property-auction-deals",
+      "description": "Court, tax and bank property auctions in Germany, Spain, Italy and India scored against similar lots.",
+      "arguments": [
+        "countries",
+        "budget",
+        "place"
+      ],
+      "text": "Court, tax and bank property auctions in Germany, Spain, Italy and India scored against similar lots.\n\nSteps:\n1. Call find_property_auctions with countries: ${arguments.countries}, location: ${arguments.place}, budget_max from \"${arguments.budget}\", sort_by: score.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Top lots: deal score, asset type, place, starting bid, estimated value, auction date, link. Then how auctions work in that country and the risks (occupancy, debts on the property)."
+    },
+    {
+      "name": "grid-siting",
+      "description": "US interconnection queues by operator, state and county: proven, less crowded connection points, how long projects wait and what gets withdrawn.",
+      "arguments": [
+        "states",
+        "type",
+        "size_mw"
+      ],
+      "text": "US interconnection queues by operator, state and county: proven, less crowded connection points, how long projects wait and what gets withdrawn.\n\nSteps:\n1. Call find_grid_capacity with states: ${arguments.states}, resource_types: ${arguments.type}, min_capacity_mw and max_capacity_mw around ${arguments.size_mw}, include_substations: true, include_counties: true.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Where to look first: connection points with projects that reached service and few active requests, then the most crowded ones, waiting times by type, and counties ranked. Note that queue data is not a capacity study."
+    },
+    {
+      "name": "developer-trend-scan",
+      "description": "Trending GitHub repositories, Hacker News discussion and recent papers for a technology.",
+      "arguments": [
+        "topic"
+      ],
+      "text": "Trending GitHub repositories, Hacker News discussion and recent papers for a technology.\n\nSteps:\n1. Call get_github_repos with mode: search, query: ${arguments.topic}, sort_by: stars, max_items 20.\n2. Call search_hacker_news with mode: search, query: ${arguments.topic}, max_items 30.\n3. Call search_research with queries: ${arguments.topic}, posted_within_days: 365, max_items 20.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Leaders and risers (stars, growth, last release), what developers praise and complain about on Hacker News, and where research is heading."
+    },
+    {
+      "name": "vulnerability-brief",
+      "description": "New and known-exploited CVEs for given vendors and products, with CVSS, EPSS and what to patch first.",
+      "arguments": [
+        "products",
+        "days"
+      ],
+      "text": "New and known-exploited CVEs for given vendors and products, with CVSS, EPSS and what to patch first.\n\nSteps:\n1. Call search_vulnerabilities with keywords: ${arguments.products}, within_days: ${arguments.days}, min_cvss: 7.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Patch first: known-exploited and high-EPSS CVEs (id, product, CVSS, EPSS, fix link), then the rest by severity."
+    },
+    {
+      "name": "creator-sponsorship-scout",
+      "description": "Creators on YouTube, Instagram, TikTok, Twitch and Patreon, and podcasts with owner contacts, plus what brands already sponsor them.",
+      "arguments": [
+        "niche",
+        "audience_size"
+      ],
+      "text": "Creators on YouTube, Instagram, TikTok, Twitch and Patreon, and podcasts with owner contacts, plus what brands already sponsor them.\n\nSteps:\n1. Call find_creators with queries: ${arguments.niche}, min_followers and max_followers from \"${arguments.audience_size}\".\n2. Call search_podcasts with search_terms: ${arguments.niche}, with_email_only: true, active_within_days: 60.\n3. Call find_podcast_sponsors with podcast_search: ${arguments.niche} to see which brands buy reads in this niche.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: A shortlist: creator or show, platform, audience, engagement, contact, current sponsors. Then a fair price range and an outreach note."
+    },
+    {
+      "name": "podcast-guest-pitch",
+      "description": "Active podcasts in a niche with the host's email, recent episodes and a pitch angle per show.",
+      "arguments": [
+        "topic",
+        "country"
+      ],
+      "text": "Active podcasts in a niche with the host's email, recent episodes and a pitch angle per show.\n\nSteps:\n1. Call search_podcasts with search_terms: ${arguments.topic}, country: ${arguments.country}, include_episodes: true, active_within_days: 45, with_email_only: true.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: A table: show, host, email, episodes per month, a recent episode, and a one-line pitch angle tied to it."
+    },
+    {
+      "name": "research-with-sources",
+      "description": "Search the web, read the top pages as clean text and answer with citations.",
+      "arguments": [
+        "question"
+      ],
+      "text": "Search the web, read the top pages as clean text and answer with citations.\n\nSteps:\n1. Call search_web_for_rag with queries: ${arguments.question} (and one or two rephrasings), results_per_query: 5.\n2. If a key page is missing, call get_website_markdown with its link.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: A direct answer, then the evidence with a citation per claim (title and link). Say where sources disagree."
+    },
+    {
+      "name": "news-briefing",
+      "description": "The latest articles on a topic from Google News in any country and language, clustered into stories.",
+      "arguments": [
+        "topic",
+        "country"
+      ],
+      "text": "The latest articles on a topic from Google News in any country and language, clustered into stories.\n\nSteps:\n1. Call search_google_news with query: ${arguments.topic}, country: ${arguments.country}, timeframe: 7d, max_items 40.\n\nRules:\n- Every tool call is a paid run on the user's Apify account and states its price. Start small (max_items 10 to 50), and say the expected cost before a large pull.\n- Use only what the tools return. Give each fact its source link and date; say when a source returned nothing or failed, and never fill a gap with a guess.\n- Do not call the same tool twice with the same input; reuse the rows you have.\n\nAnswer: Stories, biggest first: a one-line summary, why it matters, the best two sources with dates."
     }
   ],
   "user_config": {

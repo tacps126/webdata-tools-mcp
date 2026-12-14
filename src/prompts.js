@@ -4,6 +4,7 @@
 // (the Actor's own AI step and its AI_BRIEF record use the same rubric).
 
 import { z } from 'zod';
+import { PLAYBOOKS, playbookText } from './playbooks.js';
 
 export const SIGNALS = `How to read the evidence:
 - scores.opportunity (0-100) and scores.why: the overall ranking and the signals behind it.
@@ -90,3 +91,8 @@ ${SIGNALS}
 ${VALIDATION_SHAPE}`,
   },
 ];
+
+// Workflow prompts (src/playbooks.js): one per common job, each chaining the right tools.
+for (const p of PLAYBOOKS) {
+  PROMPTS.push({ name: p.name, title: p.title, description: p.description, args: p.args, text: (args) => playbookText(p, args) });
+}

@@ -35,6 +35,716 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "cheapest-medicine",
+      "title": "Find the cheapest price for a medicine",
+      "description": "Compare one or more medicines across online pharmacies and official price lists (US, India, UK), with generics that have the same ingredient, and say where to buy.",
+      "arguments": [
+        {
+          "name": "drugs",
+          "description": "Medicines with strength, e.g. \"atorvastatin 20mg; metformin 500mg\".",
+          "required": true
+        },
+        {
+          "name": "countries",
+          "description": "Countries to compare: US, IN, GB. Default all three.",
+          "required": false
+        },
+        {
+          "name": "city",
+          "description": "Indian city for local pharmacy prices, e.g. \"Bangalore\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "energy-plan-switch",
+      "title": "Find a cheaper electricity or gas plan",
+      "description": "Compare retail electricity and gas plans for a US ZIP code against the default utility price and name the plans worth switching to.",
+      "arguments": [
+        {
+          "name": "zip",
+          "description": "US ZIP code, e.g. \"75201\".",
+          "required": true
+        },
+        {
+          "name": "usage_kwh",
+          "description": "Monthly use in kWh. Default 1000.",
+          "required": false
+        },
+        {
+          "name": "prefs",
+          "description": "Preferences, e.g. \"fixed rate, no cancellation fee, 100% renewable\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "internet-and-phone-plans",
+      "title": "Compare internet and phone plans",
+      "description": "Internet providers serving a postal code (US, India, UK, Canada, Australia, Germany and more) and, in India, every mobile and broadband tariff by circle.",
+      "arguments": [
+        {
+          "name": "country",
+          "description": "Country code, e.g. \"US\", \"IN\", \"GB\".",
+          "required": true
+        },
+        {
+          "name": "postal_code",
+          "description": "Postal or ZIP code for home internet.",
+          "required": false
+        },
+        {
+          "name": "circle",
+          "description": "Indian telecom circle for mobile plans, e.g. \"Delhi\".",
+          "required": false
+        },
+        {
+          "name": "needs",
+          "description": "What matters, e.g. \"fibre, 300 Mbps, under $60\", \"unlimited calls, 2GB a day\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "home-water-check",
+      "title": "Check lead pipes and tap water at a US address",
+      "description": "For a US address or ZIP code: the water system that serves it, the service line material on record, lead at the tap over time, PFAS tests and violations.",
+      "arguments": [
+        {
+          "name": "address",
+          "description": "US street address with city and state.",
+          "required": false
+        },
+        {
+          "name": "zip",
+          "description": "US ZIP code (when no address).",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "surgery-abroad-plan",
+      "title": "Price a surgery abroad, whole trip included",
+      "description": "Cost of a procedure in several countries next to the price at home, with flights, hotel, recovery days and waiting times.",
+      "arguments": [
+        {
+          "name": "procedure",
+          "description": "Procedure, e.g. \"knee-replacement\", \"hip-replacement\", \"dental-implants\", \"ivf\".",
+          "required": true
+        },
+        {
+          "name": "home",
+          "description": "Home country and city, e.g. \"US, New York\".",
+          "required": true
+        },
+        {
+          "name": "countries",
+          "description": "Countries to compare, e.g. \"IN, TR, TH, MX\". Default: the usual destinations.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "clinical-trial-finder",
+      "title": "Find clinical trials",
+      "description": "Recruiting clinical trials for a condition or drug, by place, phase and sponsor, with sites and contacts.",
+      "arguments": [
+        {
+          "name": "condition",
+          "description": "Condition or disease, e.g. \"type 2 diabetes\".",
+          "required": true
+        },
+        {
+          "name": "location",
+          "description": "City, state or country, e.g. \"Texas\".",
+          "required": false
+        },
+        {
+          "name": "intervention",
+          "description": "Drug or device, if any.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "medtech-market-scan",
+      "title": "Scan a medical device market",
+      "description": "Recent FDA clearances and approvals for a device type, who got them, related trials and recalls: a quick competitive picture for medtech.",
+      "arguments": [
+        {
+          "name": "device",
+          "description": "Device or product code, e.g. \"continuous glucose monitor\".",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "find-a-provider",
+      "title": "Find doctors or clinics in the US",
+      "description": "US doctors, dentists, therapists and clinics by specialty and place from the official NPI Registry, with phone and address.",
+      "arguments": [
+        {
+          "name": "specialty",
+          "description": "Specialty, e.g. \"pediatric dentistry\".",
+          "required": true
+        },
+        {
+          "name": "place",
+          "description": "City and state, or ZIP code.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "job-search-shortlist",
+      "title": "Build a job shortlist for a person",
+      "description": "Search the right job boards for a role and place, remove duplicates, and rank the jobs against the person's profile.",
+      "arguments": [
+        {
+          "name": "role",
+          "description": "Role, e.g. \"data engineer\".",
+          "required": true
+        },
+        {
+          "name": "place",
+          "description": "City and country, or \"remote\".",
+          "required": true
+        },
+        {
+          "name": "profile",
+          "description": "A few lines about the person: skills, years, salary floor, must-haves.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "salary-benchmark",
+      "title": "Benchmark the pay for a role",
+      "description": "Pay ranges for a role and place from job postings that show salary.",
+      "arguments": [
+        {
+          "name": "role",
+          "description": "Role, e.g. \"product designer\".",
+          "required": true
+        },
+        {
+          "name": "place",
+          "description": "City and country, or \"remote\".",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "stock-check",
+      "title": "Check stocks before you act",
+      "description": "A plain read on one or more tickers: verdict with reasons, what moved today and why, and what funds, insiders and Congress did.",
+      "arguments": [
+        {
+          "name": "tickers",
+          "description": "Tickers, e.g. \"AAPL, NVDA, SPY\".",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "smart-money-watch",
+      "title": "See what the big players did",
+      "description": "Hedge fund 13F changes, large stakes, insider and Congress trades, and unusual options activity for tickers or funds.",
+      "arguments": [
+        {
+          "name": "tickers",
+          "description": "Tickers, e.g. \"TSLA, MSFT\".",
+          "required": false
+        },
+        {
+          "name": "funds",
+          "description": "Funds or filers, e.g. \"Berkshire Hathaway\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "prediction-odds",
+      "title": "Read the prediction markets on a question",
+      "description": "Market-implied odds for an event across Kalshi, Polymarket, Manifold and PredictIt, with recent moves.",
+      "arguments": [
+        {
+          "name": "question",
+          "description": "The event, e.g. \"Fed rate cut in March\".",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "company-due-diligence",
+      "title": "Check a company before doing business",
+      "description": "One brief on a company: official register record, sanctions screening, public contracts, recalls, reviews, news, security posture and hiring.",
+      "arguments": [
+        {
+          "name": "company",
+          "description": "Company name, with its country, e.g. \"Acme Ltd, GB\".",
+          "required": true
+        },
+        {
+          "name": "website",
+          "description": "Its website, if known.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "sanctions-screening",
+      "title": "Screen names against sanctions lists",
+      "description": "Screen people and organisations against OFAC, UN, EU, UK and other official sanctions lists, with match scores.",
+      "arguments": [
+        {
+          "name": "names",
+          "description": "Names, one per line or separated by semicolons.",
+          "required": true
+        },
+        {
+          "name": "country",
+          "description": "Country to narrow matches.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "vendor-security-review",
+      "title": "Review a vendor's security posture",
+      "description": "SOC 2, ISO 27001 and other frameworks from vendors' trust centers, subprocessors, plus recent known-exploited vulnerabilities in their products.",
+      "arguments": [
+        {
+          "name": "vendors",
+          "description": "Vendor websites or trust-center links, e.g. \"notion.so; slack.com\".",
+          "required": true
+        },
+        {
+          "name": "frameworks",
+          "description": "Frameworks you require, e.g. \"SOC 2, ISO 27001\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "competitor-teardown",
+      "title": "Tear down a competitor",
+      "description": "What a competitor is doing now: ads it runs, pricing and changelog, hiring, reviews and news.",
+      "arguments": [
+        {
+          "name": "competitor",
+          "description": "Competitor name.",
+          "required": true
+        },
+        {
+          "name": "website",
+          "description": "Its website, e.g. \"acme.com\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ad-creative-research",
+      "title": "Research ad creatives in a market",
+      "description": "Ads competitors run across Google, Meta, LinkedIn, TikTok and Pinterest: messages, offers, formats and how long they run.",
+      "arguments": [
+        {
+          "name": "advertisers",
+          "description": "Brands, e.g. \"Allbirds; On Running\".",
+          "required": false
+        },
+        {
+          "name": "keywords",
+          "description": "Words in the ads, e.g. \"running shoes\".",
+          "required": false
+        },
+        {
+          "name": "country",
+          "description": "Country code, e.g. \"US\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "saas-pricing-watch",
+      "title": "Compare SaaS pricing and recent changes",
+      "description": "Plans, prices and limits from several SaaS pricing pages, and dated changelog entries.",
+      "arguments": [
+        {
+          "name": "pages",
+          "description": "Pricing or changelog page links, e.g. \"linear.app/pricing; notion.so/pricing\".",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "brand-mentions-digest",
+      "title": "Digest of what people say about a brand",
+      "description": "Mentions across news, X, Threads, Bluesky, YouTube, Instagram, TikTok, Trustpilot and app reviews, with sentiment and the posts that matter.",
+      "arguments": [
+        {
+          "name": "brand",
+          "description": "Brand name.",
+          "required": true
+        },
+        {
+          "name": "days",
+          "description": "Look-back in days. Default 7.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "review-insights",
+      "title": "Turn reviews into product insights",
+      "description": "Reviews from Trustpilot or the app stores grouped into themes: what people love, what breaks, what they ask for.",
+      "arguments": [
+        {
+          "name": "company",
+          "description": "Company or website for Trustpilot, e.g. \"acme.com\".",
+          "required": false
+        },
+        {
+          "name": "app",
+          "description": "App name or store link for app reviews.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "local-lead-list",
+      "title": "Build a local business lead list",
+      "description": "Every business of given kinds in a city with website, email and phone, plus BBB profiles for US trades.",
+      "arguments": [
+        {
+          "name": "categories",
+          "description": "Kinds of business, e.g. \"dentist; plumber; gym\".",
+          "required": true
+        },
+        {
+          "name": "city",
+          "description": "City, e.g. \"Austin\".",
+          "required": true
+        },
+        {
+          "name": "country",
+          "description": "Country code, e.g. \"US\".",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "contractor-leads-from-violations",
+      "title": "Leads for contractors from code violations",
+      "description": "Open building and housing code cases in US cities (roofing, plumbing, electrical and more): property owners who must fix something.",
+      "arguments": [
+        {
+          "name": "cities",
+          "description": "US cities, e.g. \"Chicago; Austin\".",
+          "required": true
+        },
+        {
+          "name": "trades",
+          "description": "Trades, e.g. \"roofing, plumbing\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "trade-show-prospects",
+      "title": "Prospects from a trade show",
+      "description": "Exhibitors of a trade show with booth, website, email and phone, ready for pre-show outreach.",
+      "arguments": [
+        {
+          "name": "show",
+          "description": "Show name or exhibitor-list link, e.g. \"MEDICA 2026\".",
+          "required": true
+        },
+        {
+          "name": "filter",
+          "description": "Who to keep, e.g. \"German manufacturers of sensors\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "tender-finder",
+      "title": "Find public tenders to bid on",
+      "description": "Open public tenders matching what the user sells, across US, EU, UK and other official portals, with deadlines and values.",
+      "arguments": [
+        {
+          "name": "offer",
+          "description": "What the user sells, e.g. \"cybersecurity services\".",
+          "required": true
+        },
+        {
+          "name": "countries",
+          "description": "Countries, e.g. \"DE, FR, GB\".",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "grant-finder",
+      "title": "Find grants and funding calls",
+      "description": "Open and upcoming public funding calls (US Grants.gov, EU Funding and Tenders and others) by topic and country.",
+      "arguments": [
+        {
+          "name": "topic",
+          "description": "Topic, e.g. \"battery recycling\".",
+          "required": true
+        },
+        {
+          "name": "countries",
+          "description": "Countries or \"EU\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "regulatory-watch",
+      "title": "What changed in the rules for an industry",
+      "description": "New laws, regulator updates, proposed rules with comment deadlines and recalls for an industry and countries.",
+      "arguments": [
+        {
+          "name": "industry",
+          "description": "Industry or topic, e.g. \"medical devices\", \"crypto\", \"food labelling\".",
+          "required": true
+        },
+        {
+          "name": "countries",
+          "description": "Countries or jurisdictions, e.g. \"US, EU, GB\".",
+          "required": true
+        },
+        {
+          "name": "days",
+          "description": "Look-back in days. Default 30.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "safety-alerts",
+      "title": "Official warnings and recalls for a place",
+      "description": "Weather and disaster warnings in force from national services, plus product recalls, for a country or region.",
+      "arguments": [
+        {
+          "name": "place",
+          "description": "Country, state or area, e.g. \"US, TX\", \"DE\".",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "supplier-sourcing",
+      "title": "Find and compare suppliers for a product",
+      "description": "Suppliers for a product from Alibaba, 1688, AliExpress and IndiaMART with price, MOQ and ratings, plus who imports it into the US.",
+      "arguments": [
+        {
+          "name": "product",
+          "description": "Product, e.g. \"silicone baking mats\".",
+          "required": true
+        },
+        {
+          "name": "target_price",
+          "description": "Target unit price and quantity, e.g. \"under $2 at 1,000 units\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "price-and-stock-watch",
+      "title": "Check resellers for MAP breaches and stock-outs",
+      "description": "Read online stores' catalogues, flag products under the brand's minimum advertised price and list stock-outs and deep discounts.",
+      "arguments": [
+        {
+          "name": "stores",
+          "description": "Store links, e.g. \"shop.example.com; brandx.com\".",
+          "required": true
+        },
+        {
+          "name": "map_list",
+          "description": "MAP list, one \"SKU or product name, price\" per line.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "marketplace-price-compare",
+      "title": "Compare a product's price across marketplaces",
+      "description": "The same product on Amazon, Walmart, Home Depot, Shopify stores, MercadoLibre or Coles: price, was-price, rating and stock.",
+      "arguments": [
+        {
+          "name": "product",
+          "description": "Product, e.g. \"Dyson V15\".",
+          "required": true
+        },
+        {
+          "name": "country",
+          "description": "Country code, e.g. \"US\". Default US.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "home-search",
+      "title": "Find homes to rent or buy",
+      "description": "Listings in the US (city or ZIP), Germany and Austria, with price per square metre or foot and what is new.",
+      "arguments": [
+        {
+          "name": "place",
+          "description": "City or ZIP code with country.",
+          "required": true
+        },
+        {
+          "name": "offer",
+          "description": "\"rent\" or \"buy\".",
+          "required": true
+        },
+        {
+          "name": "needs",
+          "description": "Budget, rooms, size, e.g. \"under 2,000 a month, 2 bedrooms\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "property-auction-deals",
+      "title": "Find property auction deals",
+      "description": "Court, tax and bank property auctions in Germany, Spain, Italy and India scored against similar lots.",
+      "arguments": [
+        {
+          "name": "countries",
+          "description": "Countries, e.g. \"DE, ES\".",
+          "required": true
+        },
+        {
+          "name": "budget",
+          "description": "Budget with currency, e.g. \"under 200,000 EUR\".",
+          "required": false
+        },
+        {
+          "name": "place",
+          "description": "Region or city.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "grid-siting",
+      "title": "Find where the grid has room for a project",
+      "description": "US interconnection queues by operator, state and county: proven, less crowded connection points, how long projects wait and what gets withdrawn.",
+      "arguments": [
+        {
+          "name": "states",
+          "description": "US states, e.g. \"TX, OK\".",
+          "required": true
+        },
+        {
+          "name": "type",
+          "description": "Project type: solar, wind, storage, gas, load.",
+          "required": true
+        },
+        {
+          "name": "size_mw",
+          "description": "Project size in MW.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "developer-trend-scan",
+      "title": "Scan what developers are adopting",
+      "description": "Trending GitHub repositories, Hacker News discussion and recent papers for a technology.",
+      "arguments": [
+        {
+          "name": "topic",
+          "description": "Technology, e.g. \"vector databases\".",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "vulnerability-brief",
+      "title": "Brief on new vulnerabilities in your stack",
+      "description": "New and known-exploited CVEs for given vendors and products, with CVSS, EPSS and what to patch first.",
+      "arguments": [
+        {
+          "name": "products",
+          "description": "Vendors or products, e.g. \"fortinet; citrix; apache tomcat\".",
+          "required": true
+        },
+        {
+          "name": "days",
+          "description": "Look-back in days. Default 14.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "creator-sponsorship-scout",
+      "title": "Find creators and podcasts to sponsor",
+      "description": "Creators on YouTube, Instagram, TikTok, Twitch and Patreon, and podcasts with owner contacts, plus what brands already sponsor them.",
+      "arguments": [
+        {
+          "name": "niche",
+          "description": "Niche, e.g. \"home espresso\".",
+          "required": true
+        },
+        {
+          "name": "audience_size",
+          "description": "Follower range, e.g. \"10k to 200k\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "podcast-guest-pitch",
+      "title": "Find podcasts to pitch as a guest",
+      "description": "Active podcasts in a niche with the host's email, recent episodes and a pitch angle per show.",
+      "arguments": [
+        {
+          "name": "topic",
+          "description": "Topic the guest can speak on.",
+          "required": true
+        },
+        {
+          "name": "country",
+          "description": "Country code for charts, e.g. \"US\".",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "research-with-sources",
+      "title": "Answer a question from the live web with sources",
+      "description": "Search the web, read the top pages as clean text and answer with citations.",
+      "arguments": [
+        {
+          "name": "question",
+          "description": "The question.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "news-briefing",
+      "title": "News briefing on a topic",
+      "description": "The latest articles on a topic from Google News in any country and language, clustered into stories.",
+      "arguments": [
+        {
+          "name": "topic",
+          "description": "Topic or company.",
+          "required": true
+        },
+        {
+          "name": "country",
+          "description": "Country code, e.g. \"US\".",
+          "required": false
+        }
+      ]
     }
   ],
   "resources": [],
@@ -12470,5 +13180,5 @@
       }
     }
   ],
-  "version": "0.28.0"
+  "version": "0.29.0"
 }

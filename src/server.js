@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { ApifyError, runActorSync } from './apify.js';
+import { instructionsText } from './playbooks.js';
 import { PROMPTS } from './prompts.js';
 import { extraInput, TOOLS } from './tools.js';
 
@@ -67,7 +68,10 @@ export function buildResult(tool, items) {
 export const formatResult = (tool, items) => buildResult(tool, items).text;
 
 export function buildServer({ env = process.env, fetchImpl = fetch } = {}) {
-  const server = new McpServer({ name: 'webdata-tools-mcp', version: VERSION });
+  const server = new McpServer(
+    { name: 'webdata-tools-mcp', version: VERSION },
+    { instructions: instructionsText(TOOLS) },
+  );
   const maxCharge = Number(env.WEBDATA_MAX_CHARGE_USD) || DEFAULT_MAX_CHARGE_USD;
   const timeoutSecs = Math.min(300, Math.max(30, Number(env.WEBDATA_TIMEOUT_SECS) || DEFAULT_TIMEOUT_SECS));
 

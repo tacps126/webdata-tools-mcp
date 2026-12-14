@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { z } from 'zod';
 import { runActorSync } from '../src/apify.js';
+import { GROUPS, PLAYBOOKS, SKILLS } from '../src/playbooks.js';
 import { buildServer, formatResult, shrink } from '../src/server.js';
 import { TOOLS } from '../src/tools.js';
 
@@ -254,7 +256,7 @@ test('analyst prompts carry the rubric and name the tool to call', async () => {
   const [a, b] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(a), client.connect(b)]);
   const { prompts } = await client.listPrompts();
-  assert.deepEqual(prompts.map((p) => p.name).sort(), ['field-opportunity-analysis', 'idea-validation']);
+  assert.ok(prompts.some((p) => p.name === 'field-opportunity-analysis') && prompts.some((p) => p.name === 'idea-validation'));
   const field = await client.getPrompt({ name: 'field-opportunity-analysis', arguments: { fields: 'sodium-ion battery; solid state battery' } });
   const text = field.messages[0].content.text;
   assert.match(text, /analyze_field tool with fields \["sodium-ion battery","solid state battery"\]/);
@@ -268,4 +270,41 @@ test('link-list inputs get a scheme (Apify rejects bare domains)', () => {
   const t = TOOLS.find((x) => x.name === 'check_trust_centers');
   const input = t.map(z.object(t.shape).parse({ vendors: ['notion.so', 'https://trust.drata.com/'] }));
   assert.deepEqual(input.startUrls, [{ url: 'https://notion.so' }, { url: 'https://trust.drata.com/' }]);
+});
+
+test('every tool is routed in exactly one group, and groups name only real tools', () => {
+  const seen = GROUPS.flatMap((g) => g.tools);
+  for (const t of TOOLS) assert.equal(seen.filter((n) => n === t.name).length, 1, `${t.name} must sit in one group`);
+  for (const n of seen) assert.ok(TOOLS.some((t) => t.name === n), `unknown tool ${n} in GROUPS`);
+});
+
+test('workflow prompts name real tools, belong to a skill, and use plain typing', async () => {
+  const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
+  const { InMemoryTransport } = await import('@modelcontextprotocol/sdk/inMemory.js');
+  const server = buildServer({ env: {} });
+  const client = new Client({ name: 'test', version: '0' });
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  await Promise.all([server.connect(a), client.connect(b)]);
+  const { prompts } = await client.listPrompts();
+  assert.equal(prompts.length, PLAYBOOKS.length + 2);
+  const names = new Set(TOOLS.map((t) => t.name));
+  const skills = new Set(SKILLS.map((s) => s.name));
+  const fields = new Set(TOOLS.flatMap((t) => Object.keys(t.shape)));
+  const verb = /\b(?:get|search|find|check|compare|analyze|track|estimate|validate|screen|monitor)_[a-z0-9_]+\b/g;
+  for (const p of PLAYBOOKS) {
+    assert.ok(skills.has(p.skill), `${p.name}: unknown skill ${p.skill}`);
+    const args = Object.fromEntries(Object.keys(p.args).map((k) => [k, 'x']));
+    const { messages } = await client.getPrompt({ name: p.name, arguments: args });
+    const text = messages[0].content.text;
+    for (const n of text.match(verb) || []) if (!fields.has(n)) assert.ok(names.has(n), `${p.name}: unknown tool ${n}`);
+    assert.doesNotMatch(text, /[\u2014\u2013\u2018\u2019\u201c\u201d\u2026\u2192]/, `${p.name}: plain typing`);
+  }
+  for (const s of SKILLS) assert.ok(PLAYBOOKS.some((p) => p.skill === s.name), `skill ${s.name} has no playbook`);
+  const instructions = client.getInstructions();
+  assert.match(instructions, /Which tools answer what/);
+  for (const t of TOOLS) assert.ok(instructions.includes(t.name), `${t.name} missing from instructions`);
+});
+
+test('generated skills are up to date', () => {
+  execFileSync(process.execPath, [new URL('../scripts/build-skills.mjs', import.meta.url).pathname, '--check']);
 });

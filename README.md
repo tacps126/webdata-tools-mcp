@@ -15,8 +15,9 @@ postings (company career sites, remote jobs, startups on Wellfound, US tech jobs
 Naukri), hiring signals, Google News, official government updates (US, UK, EU, India), public tenders and contract awards (US, EU, UK, France, Spain, Canada, Australia and more), official weather and disaster warnings (US, Europe, India, Brazil, worldwide), public funding calls (US Grants.gov, EU Horizon Europe and more, UKRI, Australia), notices from all 748 Indian district websites, new laws and bills (EU, UK, US, Australia, Canada), sanctions screening, product recalls, company registers (Europe and US states), research papers and patents, field trends and idea validation, Trustpilot and app-store reviews,
 YouTube transcripts, website contacts, German and Austrian property listings, Shopify products and
 store analysis, Amazon products, Facebook Page details, Instagram, Threads and Pinterest posts, App Store and Google Play apps, any website or web search as Markdown, US homes for rent or sale, Google Hotels prices, trade-show exhibitor lists and upcoming events, prediction-market odds,
-sports scores, box scores and betting lines, lottery results, podcasts with owner contacts, new startup funding rounds, court, bank and government property auctions scored against similar lots, local businesses by category and city with their contacts, clinical trials, CVE vulnerabilities, FDA device clearances, US healthcare providers, US import records with suppliers and lookalike importers, BBB business profiles, GitHub repositories, Hacker News, Quora answers, Substack posts, Patreon creators, Twitch, Kick and Bilibili, Tabelog restaurants, Vinted listings, IndiaMART suppliers, MAP and stock-out checks on online stores, US city code violations, vendor trust centers, SaaS pricing pages and changelogs, podcast sponsors, competitor ads across five ad libraries, broadband providers by postal code, Indian telecom tariffs, US electricity and gas plans by ZIP code, grid interconnection queues, lead pipes and tap water for a US address, drug prices across pharmacies and countries, and surgery costs abroad with the full trip. Two ready-made prompts turn the research
-tools into an innovation analyst that works the same with any model.
+sports scores, box scores and betting lines, lottery results, podcasts with owner contacts, new startup funding rounds, court, bank and government property auctions scored against similar lots, local businesses by category and city with their contacts, clinical trials, CVE vulnerabilities, FDA device clearances, US healthcare providers, US import records with suppliers and lookalike importers, BBB business profiles, GitHub repositories, Hacker News, Quora answers, Substack posts, Patreon creators, Twitch, Kick and Bilibili, Tabelog restaurants, Vinted listings, IndiaMART suppliers, MAP and stock-out checks on online stores, US city code violations, vendor trust centers, SaaS pricing pages and changelogs, podcast sponsors, competitor ads across five ad libraries, broadband providers by postal code, Indian telecom tariffs, US electricity and gas plans by ZIP code, grid interconnection queues, lead pipes and tap water for a US address, drug prices across pharmacies and countries, and surgery costs abroad with the full trip. Ready-made workflow prompts and agent skills
+chain the tools for common jobs (cheapest medicine, company due diligence, competitor teardown, tender finder, job
+shortlist and more), and the server tells any connected model which tool answers what.
 
 Each tool runs a ready-made [Apify](https://apify.com/tacps126) Actor and returns clean JSON. You
 pay Apify per result (about $1-3 per 1,000 results); there is no subscription and nothing is sent
@@ -134,21 +135,83 @@ Want to see real output before connecting anything? These need no Apify account:
 - Weekly datasets on Hugging Face (latest 7 days, CSV and JSONL): [new company registrations](https://huggingface.co/datasets/tacps126/new-company-registrations), [product recalls](https://huggingface.co/datasets/tacps126/product-recalls), [bank and court property auctions](https://huggingface.co/datasets/tacps126/bank-property-auctions).
 - Sample CSV and JSON files from recent runs of the exhibitor, auctions, hiring signals, sanctions and company registry tools: [tacps126.github.io/datasets.html](https://tacps126.github.io/datasets.html).
 
-## Prompts and agent skill
+## Prompts and agent skills
 
-Two ready-made prompts turn the research tools into an analyst, whichever model you use (Claude, GPT, Gemini, a local model): the evidence, the reading guide and the answer shape are fixed, so results stay comparable.
+<!-- workflows:start -->
+The server sends every connected model a short guide to which tool answers what, so it picks the right one without help.
+
+**Prompts.** 42 ready-made workflows, each chaining the right tools with a fixed answer shape, whichever model you use (Claude, GPT, Gemini, a local model). Pick one from your client's prompt menu (in Claude Desktop: the + button):
 
 | Prompt | What it does |
 |--------|--------------|
 | `field-opportunity-analysis` | Runs `analyze_field` on your fields, then writes ranked opportunities: what to build, for whom, why now, capital needed, who to talk to |
 | `idea-validation` | Runs `validate_idea`, then assesses novelty, closest prior work, timing, who is already there, capital, risks and next steps |
+| `cheapest-medicine` | Compare one or more medicines across online pharmacies and official price lists (US, India, UK), with generics that have the same ingredient, and say where to buy. |
+| `energy-plan-switch` | Compare retail electricity and gas plans for a US ZIP code against the default utility price and name the plans worth switching to. |
+| `internet-and-phone-plans` | Internet providers serving a postal code (US, India, UK, Canada, Australia, Germany and more) and, in India, every mobile and broadband tariff by circle. |
+| `home-water-check` | For a US address or ZIP code: the water system that serves it, the service line material on record, lead at the tap over time, PFAS tests and violations. |
+| `surgery-abroad-plan` | Cost of a procedure in several countries next to the price at home, with flights, hotel, recovery days and waiting times. |
+| `clinical-trial-finder` | Recruiting clinical trials for a condition or drug, by place, phase and sponsor, with sites and contacts. |
+| `medtech-market-scan` | Recent FDA clearances and approvals for a device type, who got them, related trials and recalls: a quick competitive picture for medtech. |
+| `find-a-provider` | US doctors, dentists, therapists and clinics by specialty and place from the official NPI Registry, with phone and address. |
+| `job-search-shortlist` | Search the right job boards for a role and place, remove duplicates, and rank the jobs against the person's profile. |
+| `salary-benchmark` | Pay ranges for a role and place from job postings that show salary. |
+| `stock-check` | A plain read on one or more tickers: verdict with reasons, what moved today and why, and what funds, insiders and Congress did. |
+| `smart-money-watch` | Hedge fund 13F changes, large stakes, insider and Congress trades, and unusual options activity for tickers or funds. |
+| `prediction-odds` | Market-implied odds for an event across Kalshi, Polymarket, Manifold and PredictIt, with recent moves. |
+| `company-due-diligence` | One brief on a company: official register record, sanctions screening, public contracts, recalls, reviews, news, security posture and hiring. |
+| `sanctions-screening` | Screen people and organisations against OFAC, UN, EU, UK and other official sanctions lists, with match scores. |
+| `vendor-security-review` | SOC 2, ISO 27001 and other frameworks from vendors' trust centers, subprocessors, plus recent known-exploited vulnerabilities in their products. |
+| `competitor-teardown` | What a competitor is doing now: ads it runs, pricing and changelog, hiring, reviews and news. |
+| `ad-creative-research` | Ads competitors run across Google, Meta, LinkedIn, TikTok and Pinterest: messages, offers, formats and how long they run. |
+| `saas-pricing-watch` | Plans, prices and limits from several SaaS pricing pages, and dated changelog entries. |
+| `brand-mentions-digest` | Mentions across news, X, Threads, Bluesky, YouTube, Instagram, TikTok, Trustpilot and app reviews, with sentiment and the posts that matter. |
+| `review-insights` | Reviews from Trustpilot or the app stores grouped into themes: what people love, what breaks, what they ask for. |
+| `local-lead-list` | Every business of given kinds in a city with website, email and phone, plus BBB profiles for US trades. |
+| `contractor-leads-from-violations` | Open building and housing code cases in US cities (roofing, plumbing, electrical and more): property owners who must fix something. |
+| `trade-show-prospects` | Exhibitors of a trade show with booth, website, email and phone, ready for pre-show outreach. |
+| `tender-finder` | Open public tenders matching what the user sells, across US, EU, UK and other official portals, with deadlines and values. |
+| `grant-finder` | Open and upcoming public funding calls (US Grants.gov, EU Funding and Tenders and others) by topic and country. |
+| `regulatory-watch` | New laws, regulator updates, proposed rules with comment deadlines and recalls for an industry and countries. |
+| `safety-alerts` | Weather and disaster warnings in force from national services, plus product recalls, for a country or region. |
+| `supplier-sourcing` | Suppliers for a product from Alibaba, 1688, AliExpress and IndiaMART with price, MOQ and ratings, plus who imports it into the US. |
+| `price-and-stock-watch` | Read online stores' catalogues, flag products under the brand's minimum advertised price and list stock-outs and deep discounts. |
+| `marketplace-price-compare` | The same product on Amazon, Walmart, Home Depot, Shopify stores, MercadoLibre or Coles: price, was-price, rating and stock. |
+| `home-search` | Listings in the US (city or ZIP), Germany and Austria, with price per square metre or foot and what is new. |
+| `property-auction-deals` | Court, tax and bank property auctions in Germany, Spain, Italy and India scored against similar lots. |
+| `grid-siting` | US interconnection queues by operator, state and county: proven, less crowded connection points, how long projects wait and what gets withdrawn. |
+| `developer-trend-scan` | Trending GitHub repositories, Hacker News discussion and recent papers for a technology. |
+| `vulnerability-brief` | New and known-exploited CVEs for given vendors and products, with CVSS, EPSS and what to patch first. |
+| `creator-sponsorship-scout` | Creators on YouTube, Instagram, TikTok, Twitch and Patreon, and podcasts with owner contacts, plus what brands already sponsor them. |
+| `podcast-guest-pitch` | Active podcasts in a niche with the host's email, recent episodes and a pitch angle per show. |
+| `research-with-sources` | Search the web, read the top pages as clean text and answer with citations. |
+| `news-briefing` | The latest articles on a topic from Google News in any country and language, clustered into stories. |
 
-For agents that load skills (Claude Code, Codex, Cursor and others), copy a skill folder into your skills folder:
+**Skills.** For agents that load skills (Claude Code, Codex, Cursor and others), copy skill folders into your skills folder. Start with [`webdata-tools`](skills/webdata-tools/SKILL.md), which routes any data question to the right tool.
 
 | Skill | What it does |
 |-------|--------------|
-| [`sales-signals`](skills/sales-signals/SKILL.md) | Finds companies likely to buy now from public signals (hiring for given roles, new funding, new registrations, contracts won, import growth, trade shows, news), scores them and adds contacts and a reason to reach out |
+| [`webdata-tools`](skills/webdata-tools/SKILL.md) | Picks the right tool for a data question and lists every workflow |
+| [`household-savings`](skills/household-savings/SKILL.md) | Answers everyday money and safety questions from official price lists and public records: medicine prices, energy plans, internet and phone plans, lead pipes and tap water. Use when someone wants a cheaper medicine, electricity or gas plan, internet or phone plan, or asks whether their tap water has lead. |
+| [`health-research`](skills/health-research/SKILL.md) | Prices medical trips, finds clinical trials and US providers, and scans medical device markets from official registries. Use when someone asks about surgery costs abroad, clinical trials, FDA device clearances or finding a US doctor or clinic. |
+| [`job-search`](skills/job-search/SKILL.md) | Searches the right job boards for the place, removes duplicates and ranks jobs against a person's profile; benchmarks pay from postings. Use when someone is looking for a job, wants a shortlist of openings, or asks what a role pays. |
+| [`investing-research`](skills/investing-research/SKILL.md) | Reads market data, smart-money filings and prediction markets. Describes the data; never gives investment advice. Use when someone asks about a stock, ETF, crypto, what funds, insiders or Congress bought, or the odds of an event. |
+| [`company-due-diligence`](skills/company-due-diligence/SKILL.md) | One brief from official registers, sanctions lists, regulators, contracts, reviews, news and trust centers. Use when someone wants to check a company, customer, supplier or vendor, screen names for sanctions, or review a vendor's security. |
+| [`competitor-intelligence`](skills/competitor-intelligence/SKILL.md) | What competitors say in ads, charge on pricing pages, ship in changelogs, hire for and hear from customers. Use when someone asks what a competitor is doing, wants ad examples, or compares SaaS pricing. |
+| [`brand-reputation`](skills/brand-reputation/SKILL.md) | Mentions across news and social platforms and reviews from Trustpilot and the app stores, grouped into themes. Use when someone asks what people say about a brand or product, or wants insights from reviews. |
+| [`local-lead-generation`](skills/local-lead-generation/SKILL.md) | Lead lists from maps data, BBB, city code-violation cases and trade-show exhibitor lists, with public contacts. Use when someone needs a list of local businesses, contractor leads or trade-show prospects with contacts. |
+| [`public-sector-sales`](skills/public-sector-sales/SKILL.md) | Tenders, contract awards and grants from official procurement and funding portals. Use when someone wants public tenders to bid on, who wins government contracts, or grants and funding calls. |
+| [`regulatory-watch`](skills/regulatory-watch/SKILL.md) | New laws, regulator updates, recalls and official warnings from the publishers themselves. Use when someone asks what changed in laws or rules for an industry, about recalls, or about official warnings for a place. |
+| [`supplier-sourcing`](skills/supplier-sourcing/SKILL.md) | Suppliers from Alibaba, 1688, AliExpress and IndiaMART, and who imports what into the US. Use when someone wants suppliers or manufacturers for a product, wholesale prices or MOQs. |
+| [`ecommerce-pricing`](skills/ecommerce-pricing/SKILL.md) | Prices, discounts and stock across marketplaces and online stores. Use when someone checks resellers for MAP breaches or stock-outs, or compares a product's price across stores. |
+| [`real-estate-research`](skills/real-estate-research/SKILL.md) | Listings in the US, Germany and Austria and property auctions in Germany, Spain, Italy and India. Use when someone looks for a home to rent or buy, or for property auction deals. |
+| [`energy-project-siting`](skills/energy-project-siting/SKILL.md) | US interconnection queues by operator, state, county and connection point. Use when someone develops solar, wind, storage or large loads and asks where the grid has room. |
+| [`tech-trend-research`](skills/tech-trend-research/SKILL.md) | GitHub, Hacker News, research papers and the CVE feed. Use when someone asks what developers are adopting, about a technology's momentum, or about new vulnerabilities in their stack. |
+| [`creator-marketing`](skills/creator-marketing/SKILL.md) | Creators, streamers and podcasts with audience, engagement, contacts and current sponsors. Use when someone wants influencers, streamers or podcasts to sponsor, or podcasts to pitch as a guest. |
+| [`web-research`](skills/web-research/SKILL.md) | Web search that reads the pages, and Google News in any country and language. Use when someone needs an answer from the live web with sources, or a news briefing. |
+| [`sales-signals`](skills/sales-signals/SKILL.md) | Finds companies likely to buy now from public signals (hiring, funding, registrations, contracts won, imports, trade shows, news), scores them and adds contacts |
 | [`innovation-analyst`](skills/innovation-analyst/SKILL.md) | Analyses technology fields and validates ideas from research and patent data, then writes evidence-backed opportunities |
+<!-- workflows:end -->
 
 ## Setup
 
